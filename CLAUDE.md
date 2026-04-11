@@ -20,6 +20,7 @@
    mkdir -p "<用户指定的本地路径>" && curl -L -o "<本地路径>/<文件名>" "https://github.com/<owner>/<repo>/raw/<branch>/<文件路径>"
    ```
    用户的默认交付路径：`/Users/solomon/Documents/claude space/HTML`
+9. **版本命名规则：** 每次更新网页必须使用新版本文件名。格式：`<项目名>-v<版本号>.html`，如 `programming-cards-v1.html`、`programming-cards-v2.html`。不要覆盖旧版本文件，让用户保留历史版本。
 
 ## 心跳与容错规则
 
