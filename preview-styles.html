@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>图表风格选择</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;background:#FAF9F6;color:#1A1A1A;padding:20px}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:20px;text-align:center;margin:20px 0;color:#6B5B4E}
+.demo{background:#fff;border-radius:16px;padding:24px;margin-bottom:32px;border:1px solid #E8E0D8}
+.demo-title{font-size:13px;color:#CC785C;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.demo h2{font-size:18px;margin-bottom:16px;color:#2D2A26}
+/* 图1: 层级架构 */
+.stack{display:flex;flex-direction:column;gap:2px;text-align:center}
+.stack-item{padding:14px;border-radius:10px;font-size:14px;font-weight:600;color:#fff}
+.s1{background:#CC785C}.s2{background:#D4956B}.s3{background:#7C9885}.s4{background:#5B7B8A}.s5{background:#6B5B8A}
+.stack-arrow{text-align:center;color:#BDB1A8;font-size:12px;padding:2px 0}
+.stack-label{font-size:11px;color:#8A7F76;margin-top:2px}
+/* 图2: 对比卡片 */
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.compare-card{border:1px solid #E8E0D8;border-radius:12px;padding:14px;text-align:center}
+.compare-card h4{font-size:14px;margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid}
+.compare-card ul{list-style:none;font-size:12px;text-align:left;line-height:1.8}
+.compare-card li::before{content:"• ";color:#CC785C}
+.c-react h4{border-color:#61DAFB;color:#087EA4}.c-vue h4{border-color:#42B883;color:#34495E}.c-angular h4{border-color:#DD1B16;color:#DD1B16}
+/* 图3: 流程图 */
+.flow{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:8px 0}
+.flow-node{background:#F5EDE6;border:1px solid #D4C5B5;border-radius:10px;padding:10px 14px;font-size:12px;text-align:center;min-width:80px;flex-shrink:0}
+.flow-node strong{display:block;font-size:13px;color:#6B5B4E}
+.flow-arrow{color:#CC785C;font-size:18px;flex-shrink:0}
+/* 图4: 特征矩阵 */
+.matrix{width:100%;border-collapse:collapse;font-size:13px}
+.matrix th{background:#6B5B4E;color:#fff;padding:10px 8px;text-align:left;font-weight:600}
+.matrix td{padding:10px 8px;border-bottom:1px solid #E8E0D8}
+.matrix tr:nth-child(even) td{background:#FAF7F3}
+.check{color:#7C9885;font-weight:700}.cross{color:#CC785C}
+/* 图5: 关系网 */
+.net{position:relative;height:320px;background:#FAF7F3;border-radius:12px;overflow:hidden}
+.net-node{position:absolute;background:#fff;border:2px solid #D4C5B5;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:600;text-align:center;z-index:2}
+.net-node.center{background:#CC785C;color:#fff;border-color:#CC785C;font-size:14px}
+.net-line{position:absolute;background:#D4C5B5;z-index:1}
+@media(max-width:500px){.compare{grid-template-columns:1fr}.flow{flex-direction:column}.flow-arrow{transform:rotate(90deg)}}
+</style></head><body><div class="wrap">
+<h1>选择你喜欢的图表风格</h1>
+<div class="demo">
+<div class="demo-title">风格 1 · 层级架构图</div>
+<h2>全栈开发技术栈</h2>
+<p style="font-size:13px;color:#8A7F76;margin-bottom:16px">展示各层技术如何从上到下协作，一张图看懂请求的完整旅程</p>
+<div class="stack">
+<div class="stack-item s1">🌐 浏览器（用户）<div class="stack-label">你打开网页、点击按钮</div></div>
+<div class="stack-arrow">↓ 发送请求 ↓</div>
+<div class="stack-item s2">🎨 前端 Frontend<div class="stack-label">HTML + CSS + JavaScript · React / Vue</div></div>
+<div class="stack-arrow">↓ 调用 API ↓</div>
+<div class="stack-item s3">🔌 API 层<div class="stack-label">REST / GraphQL · JSON 数据格式</div></div>
+<div class="stack-arrow">↓ 处理业务 ↓</div>
+<div class="stack-item s4">⚙️ 后端 Backend<div class="stack-label">Node.js / Java / Python · Express / Spring</div></div>
+<div class="stack-arrow">↓ 读写数据 ↓</div>
+<div class="stack-item s5">🗄️ 数据库 Database<div class="stack-label">MySQL / PostgreSQL / MongoDB</div></div>
+</div>
+</div>
+
+<div class="demo">
+<div class="demo-title">风格 2 · 对比卡片</div>
+<h2>前端三大框架对比</h2>
+<p style="font-size:13px;color:#8A7F76;margin-bottom:16px">同类技术横向对比，一目了然各自的优势和适用场景</p>
+<div class="compare">
+<div class="compare-card c-react"><h4>React</h4><ul>
+<li>Meta(Facebook) 出品</li><li>组件化 + JSX 语法</li><li>生态最庞大</li><li>求职首选</li><li>学习曲线：中等</li></ul></div>
+<div class="compare-card c-vue"><h4>Vue</h4><ul>
+<li>尤雨溪独立作品</li><li>模板语法，易上手</li><li>中文社区最强</li><li>初学者首选</li><li>学习曲线：平缓</li></ul></div>
+<div class="compare-card c-angular"><h4>Angular</h4><ul>
+<li>Google 出品</li><li>TypeScript 深度集成</li><li>企业级完整方案</li><li>大公司首选</li><li>学习曲线：陡峭</li></ul></div>
+</div>
+</div>
+
+<div class="demo">
+<div class="demo-title">风格 3 · 流程图</div>
+<h2>用户下单：一个请求的完整旅程</h2>
+<p style="font-size:13px;color:#8A7F76;margin-bottom:16px">用箭头串联每个步骤，理解技术概念在真实场景中的角色</p>
+<div class="flow">
+<div class="flow-node"><strong>👆 点击按钮</strong>前端 JS 触发</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node"><strong>📡 发送请求</strong>fetch POST /api/order</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node"><strong>🔑 验证身份</strong>检查 Cookie/Session</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node"><strong>⚙️ 业务逻辑</strong>后端验证库存</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node"><strong>🗄️ 写入数据</strong>SQL INSERT 订单</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node"><strong>✅ 返回结果</strong>JSON {success:true}</div>
+</div>
+</div>
+<div class="demo">
+<div class="demo-title">风格 4 · 特征矩阵</div>
+<h2>数据库类型对比</h2>
+<p style="font-size:13px;color:#8A7F76;margin-bottom:16px">用表格对比核心特性差异，快速定位"什么场景该用什么"</p>
+<table class="matrix"><thead><tr>
+<th>特性</th><th>MySQL</th><th>PostgreSQL</th><th>MongoDB</th>
+</tr></thead><tbody>
+<tr><td>类型</td><td>关系型</td><td>关系型</td><td>文档型(NoSQL)</td></tr>
+<tr><td>数据格式</td><td>表格（行+列）</td><td>表格（行+列）</td><td>JSON 文档</td></tr>
+<tr><td>SQL 支持</td><td class="check">✓ 标准SQL</td><td class="check">✓ 高级SQL</td><td class="cross">✗ 用查询API</td></tr>
+<tr><td>事务支持</td><td class="check">✓</td><td class="check">✓ 更强</td><td>部分支持</td></tr>
+<tr><td>适合场景</td><td>电商、CMS</td><td>复杂查询、GIS</td><td>灵活结构、日志</td></tr>
+<tr><td>代表用户</td><td>淘宝、Facebook</td><td>Instagram、Uber</td><td>EA Games、Adobe</td></tr>
+<tr><td>一句话总结</td><td>最普及，入门首选</td><td>功能最强，专业首选</td><td>最灵活，快速迭代首选</td></tr>
+</tbody></table>
+</div>
+
+<div class="demo">
+<div class="demo-title">风格 5 · 概念关系网</div>
+<h2>核心概念如何关联</h2>
+<p style="font-size:13px;color:#8A7F76;margin-bottom:16px">展示概念之间的依赖和协作关系，建立全局知识地图</p>
+<div class="net">
+<div class="net-line" style="left:180px;top:80px;width:2px;height:60px"></div>
+<div class="net-line" style="left:100px;top:138px;width:82px;height:2px"></div>
+<div class="net-line" style="left:262px;top:138px;width:82px;height:2px"></div>
+<div class="net-line" style="left:68px;top:140px;width:2px;height:60px"></div>
+<div class="net-line" style="left:340px;top:140px;width:2px;height:60px"></div>
+<div class="net-line" style="left:180px;top:200px;width:2px;height:50px"></div>
+<div class="net-line" style="left:400px;top:200px;width:2px;height:50px"></div>
+<div class="net-line" style="left:68px;top:260px;width:114px;height:2px"></div>
+<div class="net-node center" style="left:132px;top:60px">全栈开发</div>
+<div class="net-node" style="left:20px;top:120px">🎨 前端</div>
+<div class="net-node" style="left:290px;top:120px">⚙️ 后端</div>
+<div class="net-node" style="left:20px;top:200px">React / Vue</div>
+<div class="net-node" style="left:140px;top:250px">🔌 API</div>
+<div class="net-node" style="left:290px;top:200px">Node.js</div>
+<div class="net-node" style="left:360px;top:250px">🗄️ 数据库</div>
+<div class="net-node" style="left:440px;top:120px;font-size:11px">Cookie/Session</div>
+<div class="net-node" style="left:150px;top:0px;font-size:11px">.env / API Key</div>
+</div>
+</div>
+
+<p style="text-align:center;color:#8A7F76;margin:24px 0;font-size:14px">
+↑ 回复你喜欢的编号（1-5），或者说"都要混合用"
+</p>
+</div></body></html>
