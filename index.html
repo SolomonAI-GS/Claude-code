@@ -102,6 +102,23 @@ code{font-family:"JetBrains Mono","Fira Code","Courier New",monospace;font-size:
 .animate-in{animation:fadeSlideUp .3s ease both}
 .shake{animation:shake .4s ease}
 .bounce{animation:bounce .5s ease}
+
+.ext-table{width:100%;border-collapse:collapse;font-size:.85em;margin:8px 0}
+.ext-table th{background:var(--accent);color:#fff;padding:8px 10px;text-align:left;font-weight:600;font-size:.8em}
+.ext-table td{padding:7px 10px;border-bottom:1px solid var(--border);font-size:.85em}
+.ext-table tr:nth-child(even) td{background:var(--surface)}
+.ext-list{list-style:none;padding:0;margin:8px 0}
+.ext-list li{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.85em}
+.ext-list li:last-child{border-bottom:none}
+.ext-list .item-name{font-weight:700;color:var(--accent);margin-right:6px}
+.ext-steps{list-style:none;padding:0;margin:8px 0}
+.ext-steps li{padding:10px 12px;border-left:3px solid var(--primary);margin-bottom:6px;background:var(--surface);border-radius:0 8px 8px 0;font-size:.85em;line-height:1.5}
+.ext-defs{display:grid;gap:8px;margin:8px 0}
+.ext-def{display:flex;gap:10px;padding:10px 12px;background:var(--surface);border-radius:8px;font-size:.85em;align-items:flex-start}
+.ext-def .def-icon{font-size:1.3em;flex-shrink:0;width:28px;text-align:center}
+.ext-def .def-term{font-weight:700;color:var(--accent);white-space:nowrap;margin-right:4px}
+.ext-def .def-desc{line-height:1.5}
+.ext-title{font-size:.82em;font-weight:700;color:var(--accent);margin-bottom:8px}
 @media(max-width:480px){
   body{padding:10px}
   .header h1{font-size:1.25rem}
@@ -120,22 +137,22 @@ const GROUPS=[
 {id:'frontend',name:'前端/客户端',en:'Frontend / Client-side',
 t:{b:'用户能看到和操作的界面部分，运行在浏览器中。',a:'就像餐厅的前厅——装修风格、菜单、服务员，顾客直接接触的一切。',u:'你打开淘宝看到的商品图片、搜索框、"加入购物车"按钮，全是前端的成果。',c:'<!-- HTML 结构 -->\n<button class="btn">加入购物车</button>\n\n/* CSS 样式 */\n.btn { background: #ff5000; color: white; }\n\n// JS 交互\nbtn.addEventListener("click", addToCart)',p:'常与 React / Vue / Next.js 框架搭配，通过 API 与后端通信。',x:'「前端」和「客户端」基本同义，但"客户端"范围更广（也包括手机App）。'},
 related:[{id:'backend',hint:'前端通过 API 调用后端获取数据'},{id:'api',hint:'前端用 fetch/axios 发送 API 请求'},{id:'fullstack',hint:'全栈开发者需要同时掌握前端技术'}],
-extend:'前端三件套分工：HTML 负责内容结构（骨架），CSS 负责视觉样式（皮肤），JavaScript 负责交互逻辑（大脑）。现代前端通常使用框架开发：React（Meta出品，组件化，生态最大）、Vue（尤雨溪作品，易上手，中文社区强）、Angular（Google出品，企业级，学习曲线陡）。选型建议：初学者选 Vue，求职选 React，大公司选 Angular。',
+extend:{"type":"table","title":"前端三大框架对比","headers":["","React","Vue","Angular"],"rows":[["出品","Meta (Facebook)","尤雨溪(个人)","Google"],["语法","JSX (JS+HTML混写)","模板语法 (更接近HTML)","TypeScript + 装饰器"],["学习曲线","中等","平缓（初学者首选）","陡峭"],["生态","最大，npm包最多","中文社区强","完整官方方案"],["适合","求职/大项目","快速上手/中小项目","企业级/大公司"],["代表产品","Instagram, Netflix","B站, 饿了么","Google Cloud, 微软"]]},
 q:[{q:'以下哪个是"前端"的工作？',o:['设计数据库表结构','编写用户看到的页面和交互效果','配置服务器防火墙','编写订单处理逻辑'],a:1,e:'前端负责用户能看到和操作的界面，包括页面布局、样式和交互效果。'},{q:'小明想让网页上的按钮点击后变色，他应该用什么技术？',o:['SQL','JavaScript','Git','Node.js'],a:1,e:'JavaScript 是前端三件套之一，专门负责页面的交互逻辑，比如按钮点击效果。'},{q:'以下哪个不属于前端三件套？',o:['HTML','CSS','JavaScript','SQL'],a:3,e:'前端三件套是 HTML（结构）+ CSS（样式）+ JavaScript（交互）。SQL 是操作数据库的语言，属于后端。'}]},
 {id:'backend',name:'后端/服务端',en:'Backend / Server-side',
 t:{b:'在服务器上运行的、用户看不到的程序逻辑。',a:'就像餐厅的后厨——厨师做菜、仓库管食材，顾客看不到但离不开。',u:'你在淘宝下单时，后端会：验证库存→扣款→生成订单→通知仓库发货。',c:'// Node.js 后端接口示例\napp.post("/api/order", (req, res) => {\n  const order = createOrder(req.body);\n  db.save(order);\n  res.json({ success: true });\n});',p:'常用 Node.js / Java / Python 编写，连接数据库，提供 API 给前端调用。',x:'后端 ≠ 数据库。后端是程序逻辑，数据库是数据存储，后端"使用"数据库。'},
 related:[{id:'frontend',hint:'后端提供 API 供前端调用'},{id:'database',hint:'后端连接数据库进行数据读写'},{id:'api',hint:'后端负责设计和实现 API 接口'}],
-extend:'后端架构核心概念：MVC 模式（Model数据层 + View视图层 + Controller控制层）将代码按职责分离。RESTful API 设计规范：用 HTTP 方法表达操作——GET 获取、POST 创建、PUT 更新、DELETE 删除。路径用名词复数：GET /api/users（获取用户列表）、POST /api/users（创建用户）、GET /api/users/123（获取指定用户）。',
+extend:{"type":"table","title":"后端语言对比","headers":["","Node.js","Java","Python"],"rows":[["运行速度","⚡ 快","🚀 极快","🐢 较慢"],["学习曲线","✅ 平缓","❗ 陡峭","✅ 平缓"],["并发模型","事件循环(单线程)","多线程","多进程/协程"],["包管理","npm (最大)","Maven (成熟)","PyPI (丰富)"],["最适合场景","实时应用/API服务","企业系统/金融","AI/数据分析/脚本"],["代表公司","Netflix, LinkedIn","阿里, 银行","Google AI, Instagram"]]},
 q:[{q:'后端开发者通常不需要关心的是？',o:['数据库设计','API 接口设计','按钮的颜色和圆角大小','用户身份验证逻辑'],a:2,e:'按钮样式是前端的工作。后端关注数据处理、业务逻辑和API设计。'},{q:'用户在网站上点击"提交订单"后，以下哪个是后端的工作？',o:['显示一个加载动画','验证库存并扣减余额','把按钮变成灰色','弹出一个成功提示框'],a:1,e:'验证库存、扣款这些业务逻辑在服务器上运行，是后端的核心工作。前端只负责显示结果。'},{q:'以下哪个说法是错误的？',o:['后端代码运行在服务器上','后端可以直接操作数据库','后端就是数据库','后端通过API与前端通信'],a:2,e:'后端 ≠ 数据库。后端是运行业务逻辑的程序，数据库是存储数据的系统，后端"使用"数据库。'}]},
 {id:'fullstack',name:'全栈',en:'Full Stack',
 t:{b:'同时掌握前端和后端技术，能独立完成完整Web应用。',a:'就像一个既能做前厅服务又能进后厨炒菜的全能员工。',u:'用 Next.js 就是典型全栈开发——同一个项目里写页面和API。',c:'// Next.js 全栈项目结构\npages/index.js      → 前端页面\npages/api/users.js  → 后端API接口\n// 一个项目，前后端都搞定',p:'Next.js 是目前最流行的全栈框架，让前端开发者也能轻松写后端。',x:'全栈不是什么都精通，而是前后端都能做，能独立交付完整功能。'},
 related:[{id:'frontend',hint:'全栈包含前端技术'},{id:'backend',hint:'全栈包含后端技术'},{id:'nextjs',hint:'Next.js 是最流行的全栈框架'}],
-extend:'全栈框架对比：Next.js（基于React，Vercel团队，目前最流行）vs Nuxt.js（基于Vue，适合Vue开发者）。全栈开发工作流：1.设计数据库结构 → 2.写后端API → 3.写前端页面 → 4.前端调API获取数据 → 5.部署上线。独立开发者/小团队特别适合全栈，一个人就能搞定整个项目。',
+extend:{"type":"steps","title":"全栈开发工作流","steps":["① 需求分析 → 确定要做什么功能、用户是谁","② 设计数据库 → 确定要存哪些数据、表之间的关系","③ 写后端 API → 用 Next.js API Routes 实现增删改查接口","④ 写前端页面 → 用 React 组件搭建界面，调用 API 获取数据","⑤ 联调测试 → 前后端对接，检查数据流通是否正确","⑥ 部署上线 → 推送到 Vercel/服务器，配置域名和环境变量"]},
 q:[{q:'全栈开发者的特点是什么？',o:['只写前端代码','只写后端代码','能同时处理前端和后端开发','只负责数据库管理'],a:2,e:'全栈 = 前端 + 后端都能做，可以独立完成完整的Web应用。'},{q:'小红一个人要做一个带用户登录的博客网站，她应该选择？',o:['只学前端就够了','只学后端就够了','用全栈框架(如Next.js)前后端一起搞定','只需要学数据库'],a:2,e:'博客需要页面（前端）+ 登录和数据存储（后端），全栈框架让一个人就能完成。'},{q:'以下哪个是全栈框架？',o:['React（只管UI）','Express（只做后端）','Next.js（前端+后端）','MySQL（只管数据库）'],a:2,e:'Next.js 是全栈框架，内置前端页面路由和后端 API Routes。React只管UI，Express只做后端。'}]},
 {id:'api',name:'API/API Key',en:'API / API Key',
 t:{b:'API 是程序间沟通的接口；API Key 是使用接口的"通行证"。',a:'API 像餐厅点餐窗口（你说要什么，厨房做好给你）；API Key 像会员卡（证明你有资格点餐）。',u:'调用天气API获取数据、调用 OpenAI API 生成文字，都需要 API Key。',c:'// 调用天气 API\nconst res = await fetch(\n  "https://api.weather.com/data?key=YOUR_API_KEY"\n);\nconst weather = await res.json();',p:'API Key 通常存放在 .env 文件中，通过环境变量读取，绝不提交到 Git。',x:'API ≠ URL。URL是地址，API是通信规则。API Key ≠ 密码，是程序级身份标识。'},
 related:[{id:'frontend',hint:'前端通过 API 获取后端数据'},{id:'backend',hint:'后端负责实现 API 接口'},{id:'dotenv',hint:'API Key 存放在 .env 文件中'}],
-extend:'HTTP 请求方法：GET（获取数据，如查看商品）、POST（提交数据，如下单）、PUT（更新数据，如改地址）、DELETE（删除数据，如取消订单）。数据格式：现代API几乎都用 JSON 格式传输数据，例如 {"name":"小明","age":20}。API 调试工具：Postman（图形界面测试API）、curl（命令行测试）。',
+extend:{"type":"defs","title":"HTTP 请求方法","defs":[{"icon":"📥","term":"GET","desc":"获取数据（如查看商品列表）—— 最常用，不修改服务器数据"},{"icon":"📤","term":"POST","desc":"提交/创建数据（如注册账号、下订单）—— 会在服务器创建新资源"},{"icon":"🔄","term":"PUT","desc":"更新数据（如修改收货地址）—— 用新数据完整替换旧数据"},{"icon":"🗑️","term":"DELETE","desc":"删除数据（如取消订单）—— 从服务器移除指定资源"},{"icon":"📋","term":"JSON","desc":"数据传输格式，例如 {\"name\":\"小明\",\"age\":20} —— 现代API的通用语言"}]},
 q:[{q:'API Key 的作用是什么？',o:['美化网页样式','标识和授权API调用者的身份','加速网页加载','创建数据库表'],a:1,e:'API Key 是密钥字符串，告诉服务器"我是谁，我有权限调用这个接口"。'},{q:'前端想从后端获取用户列表数据，应该发什么类型的HTTP请求？',o:['GET','POST','DELETE','PUT'],a:0,e:'GET 用于获取数据，是最常用的请求方法。POST 用于提交/创建，PUT 用于更新，DELETE 用于删除。'},{q:'API Key 应该存放在哪里？',o:['直接写在前端HTML里','放在 .env 文件中通过环境变量读取','写在代码注释里','提交到 GitHub 公开仓库'],a:1,e:'API Key 是敏感信息，必须放在 .env 文件中，通过环境变量读取，绝不能暴露在前端代码或Git仓库中。'}]}
 ]},
 {name:'开发工具',cards:[
@@ -147,7 +164,7 @@ c:'# Git 基本操作\ngit add .                  # 暂存修改\ngit commit -m 
 p:'Git + GitHub 是最常用的组合。Git 是本地工具，GitHub 是在线托管平台。',
 x:'Git ≠ GitHub。Git 是版本控制工具，GitHub 是代码托管平台，就像视频 ≠ B站。'},
 related:[{id:'vcs',hint:'SCM 是概念，Git 是具体实现工具'},{id:'diff',hint:'SCM 内部用 Diff 展示每次提交的变化'},{id:'ide',hint:'IDE 内置 Git 面板，直接操作 SCM'}],
-extend:'Git vs SVN：Git 是分布式（每人本地有完整历史），SVN 是集中式（历史只在服务器）。托管平台：GitHub（最大社区）/ GitLab（可自托管，CI/CD强）/ Bitbucket（Atlassian生态）。分支策略：Git Flow（长期维护 main+develop，适合版本发布）vs Trunk-Based（频繁向主干提交，适合持续部署）。',
+extend:{"type":"list","title":"代码托管平台","items":[{"name":"GitHub","desc":"全球最大开源社区，求职必备，免费公开仓库无限"},{"name":"GitLab","desc":"可自建私有服务器，CI/CD 流水线功能强大，企业首选"},{"name":"Bitbucket","desc":"Atlassian 生态（配合 Jira），支持 Mercurial，适合已用 Jira 的团队"},{"name":"Gitee（码云）","desc":"国内平台，访问速度快，中文界面，适合国内团队"}]},
 q:[{q:'Git 和 GitHub 的关系是？',o:['完全相同的东西','Git是工具，GitHub是托管平台','GitHub是Git的升级版','Git只能在GitHub上使用'],a:1,e:'Git 是本地版本控制工具，GitHub 是在线代码托管平台，配合使用但不是一回事。'},
 {q:'团队5人同时开发同一个项目，最佳实践是？',o:['只有一个人写代码，其他人等待','每人在自己的 feature 分支上开发，完成后提交 PR 合并','所有人直接修改同一个文件','用U盘互相传代码'],a:1,e:'分支开发是团队协作的标准流程：每人独立分支开发，互不干扰，通过 Pull Request 合并并代码审查。'},
 {q:'Git（分布式）与 SVN（集中式）最大的区别是？',o:['Git 更慢','SVN 支持分支，Git 不支持','Git 每人本地有完整历史，断网也能提交','SVN 是免费的，Git 是收费的'],a:2,e:'Git 分布式意味着每位开发者本地有完整的提交历史，可以离线工作；SVN 历史只在中央服务器，断网无法提交。'}]},
@@ -160,7 +177,7 @@ c:'# 查看当前修改\ngit diff\n\n# 输出示例：\n- const price = 100;    
 p:'在 GitHub PR 页面查看 Diff；在 VS Code 中查看文件修改对比。',
 x:'Diff 不是修改代码的操作，是"查看"修改内容的操作——只展示差异，不做改动。'},
 related:[{id:'vcs',hint:'Diff 是版本控制中查看两次提交差异的核心工具'},{id:'scm',hint:'git diff 是 SCM 工作流中审查改动的步骤'}],
-extend:'统一差异格式(Unified Diff)：@@行号@@ 标记块，- 开头红色是删除，+ 开头绿色是新增，无符号是上下文。GitHub PR 代码审查直接展示 Diff，评论可精确到某一行。冲突标记：<<<<<<< HEAD（你的改动）/ ======= / >>>>>>> branch（对方改动），需手动解决后再 git add。',
+extend:{"type":"defs","title":"Diff 格式符号解释","defs":[{"icon":"🟢","term":"+ 绿色行","desc":"新增的代码——这一行是新写的或修改后的内容"},{"icon":"🔴","term":"- 红色行","desc":"删除的代码——这一行被移除了或被新版本替换"},{"icon":"⬜","term":"无符号行","desc":"未改动的上下文代码——帮你定位修改发生在哪里"},{"icon":"⚠️","term":"<<<<<<< / >>>>>>>","desc":"合并冲突标记——两个人改了同一行，需要手动选择保留哪个"}]},
 q:[{q:'Diff 中绿色 "+" 开头的行表示什么？',o:['被删除的代码','新增加的代码','没有变化的代码','有Bug的代码'],a:1,e:'Diff 中红色"-"表示删除，绿色"+"表示新增，这是通用颜色约定。'},
 {q:'你收到同事的 Pull Request，想了解他改了哪些代码，应该看哪里？',o:['README 文件','package.json','PR 的 Files Changed（Diff）页面','node_modules 文件夹'],a:2,e:'GitHub PR 的 Files Changed 标签页展示完整 Diff，清晰显示每行的增删，是代码审查的入口。'},
 {q:'Diff 和 Patch 的区别是？',o:['两者完全相同','Diff 展示差异，Patch 是把差异应用到文件的操作','Patch 是 Diff 的升级版','只有 Git 才有 Diff'],a:1,e:'Diff 是描述两版本差异的格式/输出；Patch 是把 Diff 文件中的改动应用到目标文件的动作（git apply）。'}]},
@@ -173,7 +190,7 @@ c:'# 查看历史版本\ngit log --oneline\n# a1b2c3d 添加购物车功能\n# e
 p:'版本控制 + 分支策略（main/develop/feature）是团队协作的基础。',
 x:'版本控制是概念，Git 是实现工具——就像"交通工具"和"汽车"的关系。'},
 related:[{id:'scm',hint:'版本控制是 SCM 的核心功能'},{id:'diff',hint:'版本控制用 Diff 展示每次变更内容'}],
-extend:'分支策略：main（稳定上线代码）/ develop（集成分支）/ feature/xxx（新功能）/ hotfix/xxx（紧急修复）。Merge vs Rebase：merge 保留完整历史（树状），rebase 整理为线性历史（更清晰）；公共分支用 merge，个人分支整理用 rebase。冲突解决流程：git pull → 出现冲突 → 手动编辑文件 → git add → git commit。',
+extend:{"type":"steps","title":"Git 分支策略（Git Flow）","steps":["① main 分支 → 永远保持可发布状态，只接受合并，不直接修改","② develop 分支 → 日常开发的集成分支，所有功能在这里汇合","③ feature/xxx 分支 → 从 develop 切出，开发单个功能，完成后合并回 develop","④ release/1.0 分支 → 从 develop 切出，做发布前的最后测试和修复","⑤ hotfix/xxx 分支 → 从 main 切出，紧急修复线上 Bug，完成后合并回 main 和 develop"]},
 q:[{q:'版本控制最核心的能力是什么？',o:['让代码运行更快','记录修改历史并可回退到任意版本','自动修复代码Bug','压缩代码文件大小'],a:1,e:'版本控制的核心价值是追踪每次修改，随时可以回到任何历史版本。'},
 {q:'生产环境突然出现严重Bug，最快的处理方式是？',o:['重新写一遍代码','用版本控制回退到上个正常版本','删掉数据库','重启服务器'],a:1,e:'版本控制的 git revert 或 git checkout 可以快速回退到上一个稳定版本，是线上事故处理的标准操作。'},
 {q:'merge 和 rebase 最主要的区别是？',o:['rebase 比 merge 快','merge 保留完整分叉历史，rebase 产生线性历史','只有 merge 能解决冲突','rebase 不安全，永远不要用'],a:1,e:'merge 会产生一个合并提交，保留分叉结构；rebase 将提交"变基"到目标分支末端，历史看起来是一条直线。'}]},
@@ -186,7 +203,7 @@ c:'// VS Code 智能提示示例\n// 输入 document.get 时\n// IDE 自动弹�
 p:'VS Code + 插件（ESLint检查 + Prettier格式化 + GitLens看历史）是标配。',
 x:'严格说 VS Code 是"编辑器"而非传统IDE，但通过插件已具备IDE全部能力。'},
 related:[{id:'scm',hint:'IDE 内置 Git 面板，可直接提交、查看分支'},{id:'vcs',hint:'IDE 集成版本控制，直观显示文件变更状态'}],
-extend:'VS Code 扩展生态：ESLint（代码规范检查）/ Prettier（自动格式化）/ GitLens（行内显示提交记录）/ Remote SSH（远程开发）/ Docker（容器管理）。调试功能：设置断点（Breakpoint）→ 逐行执行 → 查看变量值，比 console.log 效率高10倍。终端集成：Ctrl+` 打开内置终端，无需切换窗口。远程开发：通过 Remote-SSH 插件直接编辑服务器上的文件。',
+extend:{"type":"list","title":"VS Code 必装插件","items":[{"name":"ESLint","desc":"自动检查 JS/TS 代码规范错误，红色波浪线提示问题"},{"name":"Prettier","desc":"一键格式化代码风格（缩进、引号、分号），保存时自动格式化"},{"name":"GitLens","desc":"在代码行旁显示谁在什么时候改了这行（git blame 可视化）"},{"name":"Thunder Client","desc":"内置 API 测试工具（类似 Postman），不用离开编辑器就能调试接口"},{"name":"Auto Rename Tag","desc":"修改 HTML 开标签时自动同步修改闭标签"}]},
 q:[{q:'以下哪个是 IDE 提供的功能？',o:['存储用户数据','语法高亮和代码自动补全','部署网站到服务器','设计数据库结构'],a:1,e:'IDE 核心功能包括代码编辑、语法高亮、自动补全、调试等。'},
 {q:'初学者写代码总是出现拼写错误，哪个 VS Code 插件最能帮助他？',o:['GitLens','ESLint','Remote SSH','Docker'],a:1,e:'ESLint 是代码规范检查工具，能实时标记语法错误和不规范写法，对初学者减少低级错误非常有帮助。'},
 {q:'IDE 和普通文本编辑器（如 Notepad）最本质的区别是？',o:['IDE 只能写 Java','IDE 集成了调试、智能补全、版本控制等开发工具','文本编辑器比 IDE 更快','IDE 是收费的'],a:1,e:'文本编辑器只编辑文字；IDE（集成开发环境）将编辑、调试、运行、版本控制等工具集成在一起，极大提升开发效率。'}]}
@@ -201,7 +218,7 @@ c:'// 普通变量\nconst price = 99;\n\n// 读取环境变量\nconst apiKey = p
 p:'环境变量 + .env 文件是管理配置的标准做法，几乎所有项目都在用。',
 x:'普通变量写在代码里人人可见；环境变量写在配置文件中，更安全，可按环境切换。'},
 related:[{id:'dotenv',hint:'.env 文件是环境变量的最常见载体'},{id:'api',hint:'API Key 是最典型的环境变量使用场景'}],
-extend:'Node.js 中通过 process.env.变量名 读取环境变量。12-Factor App 方法论将配置与代码严格分离，是现代云原生应用的最佳实践。环境分层：development（开发）/ staging（预发布测试）/ production（正式生产），三套环境使用不同的数据库地址和密钥。编译时变量（如 Next.js 的 NEXT_PUBLIC_）打包进代码，运行时变量通过 process.env 动态读取。',
+extend:{"type":"defs","title":"环境变量核心概念","defs":[{"icon":"🔑","term":"process.env","desc":"Node.js 中读取环境变量的对象，如 process.env.API_KEY"},{"icon":"🔄","term":"多环境配置","desc":"开发用测试数据库，上线用生产数据库——只改环境变量，代码不改"},{"icon":"📖","term":"12-Factor App","desc":"现代应用开发方法论，第3条原则：配置信息必须存在环境变量中，不能硬编码在代码里"},{"icon":"⚠️","term":"NEXT_PUBLIC_ 前缀","desc":"Next.js 中只有 NEXT_PUBLIC_ 开头的环境变量才能在浏览器端访问，其余只在服务端可用"}]},
 q:[{q:'环境变量和普通变量最大的区别是？',o:['环境变量运算更快','环境变量定义在代码外部，可按环境切换值','环境变量只能存数字','环境变量只有后端能用'],a:1,e:'环境变量定义在代码外部（如.env文件），不同环境可有不同值，不会暴露在代码中。'},
 {q:'同一套代码要部署到开发、测试、生产三个环境，数据库地址各不同，最佳方案是？',o:['每个环境改一遍代码里的地址','用环境变量存数据库地址，每套环境配不同的.env','把三个地址都写在代码里用if判断','只用一个数据库'],a:1,e:'环境变量是"配置与代码分离"的核心实践，同一份代码通过不同环境变量适配不同环境，无需改代码。'},
 {q:'Next.js 中 NEXT_PUBLIC_API_URL 和 DATABASE_URL 的区别是？',o:['两者完全相同','NEXT_PUBLIC_ 前缀的变量会暴露到浏览器端，DATABASE_URL 只在服务器端可见','DATABASE_URL 更安全','NEXT_PUBLIC_ 只能存URL'],a:1,e:'NEXT_PUBLIC_ 前缀是编译时变量，会打包进前端代码，浏览器可见；无该前缀的变量只在服务端运行时可读，保护敏感信息。'}]},
@@ -214,7 +231,7 @@ c:'# .env 文件内容（键=值 格式）\nAPI_KEY=sk-abc123xyz\nDATABASE_URL=p
 p:'.env（共用）→ .env.local（本地覆盖）→ .env.production（生产环境专用）。',
 x:'.env 绝不能提交到 Git！否则密钥泄露。必须在 .gitignore 中添加 .env*。'},
 related:[{id:'variables',hint:'.env 文件是声明和加载环境变量的标准方式'},{id:'api',hint:'API Key 等敏感密钥通过 .env 文件管理'}],
-extend:'.env 优先级链（Next.js 为例）：.env.local > .env.development/.env.production > .env，优先级高的覆盖低的。团队协作规范：提交 .env.example（含变量名但无真实值）作为模板，新成员克隆后复制并填入自己的值。dotenv 库加载机制：require("dotenv").config() 读取 .env 文件并写入 process.env，在 Node.js 进程启动时执行一次。永远不要 git add .env！',
+extend:{"type":"steps","title":".env 文件优先级链（从高到低）","steps":["① .env.local → 最高优先级，本地覆盖，每个开发者自己的配置（绝不提交Git）","② .env.development / .env.production → 按环境加载，dev 环境用 development，prod 用 production","③ .env → 最低优先级，所有环境共用的默认配置","④ .env.example → 不是真正的配置文件，而是给团队看的\"模板\"（提交到Git，不含真实密钥）"]},
 q:[{q:'.env 文件应该怎么处理？',o:['提交到Git方便团队共享','添加到.gitignore，不提交到代码仓库','发布到npm让所有人用','放在public文件夹让用户看到'],a:1,e:'.env 含敏感信息（密钥、密码），必须加入 .gitignore 防止泄露。'},
 {q:'新同事加入项目，需要配置本地开发环境，最规范的做法是？',o:['直接把 .env 文件发给他','让他参考 .env.example 模板，自己填入开发用的密钥','把密钥写在 README 里','不需要 .env，直接跑项目'],a:1,e:'.env.example 记录所有需要的变量名和说明，但不含真实值，安全地告知团队成员需要哪些配置，是标准的团队协作实践。'},
 {q:'.env.local 和 .env 同时存在且都设置了 API_KEY，哪个生效？',o:['.env 优先，因为更基础','.env.local 优先，因为本地配置优先级更高','两个都生效，值会合并','随机选一个'],a:1,e:'.env.local 是本地覆盖文件，优先级高于 .env，开发者可用它覆盖团队默认配置而不影响他人。'}]},
@@ -227,7 +244,7 @@ c:'# 安装单个包\nnpm install axios\n\n# 根据 package.json 安装所有依
 p:'package.json（依赖清单）→ npm install（安装）→ node_modules（存放下载的包）。',
 x:'npm 是包管理器（工具），npmjs.com 是包仓库（网站）。pnpm 和 npm 功能相同，pnpm 更快。'},
 related:[{id:'deps',hint:'npm 是安装和管理项目依赖的工具'},{id:'nodejs',hint:'npm 随 Node.js 一起安装，是其生态核心'}],
-extend:'npm scripts：在 package.json 的 scripts 字段定义命令，npm run dev（启动开发服务器）/ npm run build（打包）/ npm run test（跑测试），统一团队操作入口。npx：临时执行包，无需全局安装，如 npx create-react-app 只用一次就不需要留存。npm registry：默认指向 npmjs.com 中央仓库，可切换为 taobao 镜像加速国内下载。pnpm 优势：硬链接机制节省磁盘空间，多项目共享同一份包缓存，安装速度比 npm 快2-3倍。',
+extend:{"type":"table","title":"包管理器对比","headers":["","npm","pnpm","yarn"],"rows":[["来源","Node.js 官方内置","独立开源项目","Facebook 开发"],["安装速度","⭐⭐","⭐⭐⭐⭐（最快）","⭐⭐⭐"],["磁盘占用","大（每项目独立副本）","小（硬链接共享）","中等"],["锁文件","package-lock.json","pnpm-lock.yaml","yarn.lock"],["特色","最通用，教程最多","节省 50%+ 磁盘空间","Plug'n'Play 零安装模式"],["推荐场景","初学者/小项目","monorepo/大项目","需要离线安装"]]},
 q:[{q:'运行 npm install 会发生什么？',o:['删除所有代码文件','根据package.json下载所有依赖包到node_modules','启动网站服务器','创建一个新项目'],a:1,e:'npm install 读取 package.json 的依赖列表，把第三方包下载到 node_modules。'},
 {q:'项目的 package.json 中有 "dev": "next dev" 脚本，如何启动开发服务器？',o:['直接运行 next dev','npm run dev','node server.js','npm install dev'],a:1,e:'package.json scripts 中定义的命令通过 npm run <脚本名> 执行，这是项目启动的标准方式，无需记忆具体命令。'},
 {q:'npm install axios 和 npx create-react-app 最主要的区别是？',o:['两者完全相同','npm install 把包保存到项目，npx 临时执行包无需安装','npx 更慢','npx 只能在 Mac 上用'],a:1,e:'npm install 将包下载到 node_modules 供项目长期使用；npx 临时下载执行后不保留，适合只用一次的脚手架工具。'}]},
@@ -240,7 +257,7 @@ c:'// package.json 中的依赖\n"dependencies": {\n  "react": "^18.2.0",    // 
 p:'package.json（清单）+ package-lock.json（版本锁定）+ node_modules（实际代码）。',
 x:'绝不要把 node_modules 提交到 Git！它可通过 npm install 重新生成。'},
 related:[{id:'npm',hint:'npm 是安装和管理依赖的工具'},{id:'dotenv',hint:'dotenv 本身也是一个 devDependency'}],
-extend:'语义化版本(SemVer)：^18.2.0 中 ^ 表示允许安装 18.x.x 最新补丁，~ 表示只允许 18.2.x，精确版本不加符号。dependencies（运行时需要，打包进产品）vs devDependencies（仅开发用，如测试框架、代码检查工具，生产环境不安装）vs peerDependencies（声明需要宿主项目提供的包）。lock 文件（package-lock.json / pnpm-lock.yaml）锁定确切版本，保证团队和CI环境版本一致。',
+extend:{"type":"defs","title":"版本号语义（SemVer）","defs":[{"icon":"1️⃣","term":"主版本 Major (18.x.x)","desc":"不兼容的大改动，升级可能需要修改你的代码（如 React 17→18）"},{"icon":"2️⃣","term":"次版本 Minor (x.2.x)","desc":"新增功能但向后兼容，可安全升级（如新增一个 API）"},{"icon":"3️⃣","term":"补丁 Patch (x.x.3)","desc":"Bug 修复，完全兼容，应该立即升级"},{"icon":"🎯","term":"^18.2.0 (caret)","desc":"允许自动升级次版本和补丁（18.2.0 → 18.9.9），不跨大版本"},{"icon":"📌","term":"~18.2.0 (tilde)","desc":"只允许升级补丁版本（18.2.0 → 18.2.9），更保守"}]},
 q:[{q:'以下哪个文件记录了项目的依赖清单？',o:['index.html','package.json','.gitignore','README.md'],a:1,e:'package.json 是项目"身份证"，记录项目名称、依赖列表、启动脚本等。'},
 {q:'ESLint（代码规范检查工具）只在开发时用，应该安装到哪里？',o:['dependencies','devDependencies','peerDependencies','不需要安装'],a:1,e:'开发工具（ESLint、Prettier、测试框架等）安装到 devDependencies，生产部署时不会被安装，减小服务器开销。'},
 {q:'package.json 中 "react": "^18.2.0" 和 "react": "18.2.0" 的区别是？',o:['完全相同','^18.2.0 允许自动升级到18.x最新版，18.2.0 锁定精确版本','^符号是注释','带^的版本更稳定'],a:1,e:'^ 是语义化版本范围符号，^18.2.0 允许安装 18.x.x 中的最新版（不含大版本升级）；不带符号则锁定精确版本，保证绝对一致。'}]}
@@ -249,32 +266,32 @@ q:[{q:'以下哪个文件记录了项目的依赖清单？',o:['index.html','pac
 {id:'database',name:'数据库/关系数据库',en:'Database / Relational Database',
 t:{b:'专门存储和管理大量结构化数据的软件，用"表"来组织数据。',a:'就像一个超级Excel——有表格、行列，但能存百万级数据，支持多人同时读写。',u:'用户信息、商品数据、订单记录都存在数据库里，网站关了数据也不会丢。',c:'-- 创建用户表\nCREATE TABLE users (\n  id INT PRIMARY KEY,\n  name VARCHAR(100),\n  email VARCHAR(100),\n  created_at TIMESTAMP\n);',p:'后端程序→连接数据库→执行SQL→返回数据→发给前端展示。',x:'"关系型"指表与表之间可建立关联（外键），不是"人际关系"。常见：MySQL、PostgreSQL。'},
 related:[{id:'sql',hint:'用SQL语言操作数据库'},{id:'backend',hint:'后端连接数据库读写数据'}],
-extend:'ACID事务保证数据一致性（原子性/一致性/隔离性/持久性）。索引(Index)加速查询，类似书的目录。ORM工具（Prisma/Sequelize）让你用JS代码代替SQL操作数据库。',
+extend:{"type":"table","title":"数据库类型对比","headers":["","MySQL","PostgreSQL","MongoDB"],"rows":[["类型","关系型","关系型","文档型(NoSQL)"],["数据格式","表格（行+列）","表格+JSON字段","BSON文档（类JSON）"],["SQL支持","✅ 标准SQL","✅ 扩展SQL（更强）","❌ 用查询API"],["事务/ACID","✅ 支持","✅ 更强（严格ACID）","部分支持"],["最适合","Web应用、CMS、电商","复杂查询、GIS、金融","灵活结构、日志、快速迭代"],["学习成本","⭐⭐（入门首选）","⭐⭐⭐","⭐⭐"],["代表用户","淘宝、WordPress","Instagram、Uber","EA Games、Adobe"]]},
 q:[{q:'关系数据库中的"关系"指什么？',o:['程序员之间的人际关系','表与表之间通过外键建立的数据关联','数据库和服务器的网络连接','前端与后端的API关系'],a:1,e:'关系数据库的"关系"指表间关联，如"订单表"通过用户ID关联"用户表"。'},{q:'小明要做一个电商网站，商品数据经常变动，他应该选？',o:['把数据写在HTML里','用localStorage存在浏览器','用关系数据库(如MySQL)存储','写在.env文件里'],a:2,e:'大量结构化数据需要数据库存储，支持增删改查和多人并发访问。'},{q:'以下哪个不是关系型数据库？',o:['MySQL','PostgreSQL','MongoDB','SQLite'],a:2,e:'MongoDB是文档型(NoSQL)数据库，存JSON文档。其余三个都是关系型数据库。'}]},
 
 {id:'sql',name:'SQL',en:'Structured Query Language',
 t:{b:'操作数据库的专用语言——增删改查数据都用它。',a:'就像对数据库说的"命令语"——用SQL告诉数据库要查什么、存什么、改什么。',u:'查询所有VIP用户、插入新订单、修改商品价格、删除过期数据。',c:'-- 查询\nSELECT name, email FROM users WHERE age > 18;\n-- 插入\nINSERT INTO users (name, email) VALUES ("小明", "xm@qq.com");\n-- 更新\nUPDATE products SET price = 99 WHERE id = 1;\n-- 删除\nDELETE FROM orders WHERE status = "cancelled";',p:'CRUD 四大操作：Create(INSERT) / Read(SELECT) / Update(UPDATE) / Delete(DELETE)。',x:'SQL 是语言，MySQL/PostgreSQL 是数据库产品——就像"英语"和"英国/美国"的关系。'},
 related:[{id:'database',hint:'SQL是操作数据库的语言'},{id:'backend',hint:'后端代码执行SQL查询'}],
-extend:'JOIN合并多表数据（INNER/LEFT/RIGHT JOIN）；WHERE过滤行，HAVING过滤聚合结果；GROUP BY分组统计（如按城市统计用户数）。索引让SELECT更快，但INSERT/UPDATE稍慢。',
+extend:{"type":"defs","title":"SQL 进阶操作","defs":[{"icon":"🔗","term":"INNER JOIN","desc":"连接两张表，只返回两边都有匹配的行。如：查询用户和他们的订单"},{"icon":"⬅️","term":"LEFT JOIN","desc":"返回左表全部行+右表匹配行。没匹配的显示NULL。如：查所有用户（含没下过单的）"},{"icon":"🔍","term":"WHERE vs HAVING","desc":"WHERE 过滤原始行（GROUP BY 之前），HAVING 过滤分组后的结果（GROUP BY 之后）"},{"icon":"📊","term":"GROUP BY + 聚合","desc":"按字段分组统计：SELECT city, COUNT(*) FROM users GROUP BY city → 每个城市有多少用户"},{"icon":"📑","term":"INDEX 索引","desc":"给常查询的列加索引，像书的目录一样加速查找，百万数据从秒级降到毫秒"}]},
 q:[{q:'SQL 中查询数据用哪个关键字？',o:['INSERT','UPDATE','SELECT','DELETE'],a:2,e:'SELECT 用于查询，是最常用的操作。CRUD：增(INSERT)查(SELECT)改(UPDATE)删(DELETE)。'},{q:'小红要查出所有"已支付"订单的用户名和金额，她需要用到？',o:['INSERT + DELETE','SELECT + JOIN + WHERE','UPDATE + GROUP BY','CREATE TABLE'],a:1,e:'跨表查询用JOIN连接用户表和订单表，WHERE过滤status="paid"，SELECT取需要的字段。'},{q:'WHERE 和 HAVING 的区别是？',o:['完全相同，可以互换','WHERE过滤原始行，HAVING过滤GROUP BY后的聚合结果','HAVING比WHERE性能更好','WHERE只能用于SELECT语句'],a:1,e:'WHERE先过滤再分组；HAVING在GROUP BY聚合之后过滤，如：HAVING COUNT(*) > 5。'}]},
 
 {id:'hash',name:'Hash',en:'Hash',
 t:{b:'把任意数据转换成固定长度的"指纹"，不可逆转。',a:'就像把一本书压缩成唯一指纹编号——不同的书编号不同，但无法从编号还原书的内容。',u:'存储用户密码时不存明文，存Hash值。即使数据库泄露也无法还原原始密码。',c:'// 注册时：密码 Hash 后存储\nconst hashed = await bcrypt.hash("myPassword123", 10);\n// 结果: "$2b$10$X7z..." 无法反推原密码\n\n// 登录时：比较 Hash 值\nconst match = await bcrypt.compare("myPassword123", hashed);',p:'bcrypt/argon2 用于密码；SHA-256 用于数据校验；Git 用 Hash 标识每个 commit。',x:'Hash ≠ 加密！加密可以解密还原，Hash 不行。Hash 是单向的"指纹"，不可逆。'},
 related:[{id:'cookie',hint:'登录状态验证依赖密码Hash'},{id:'backend',hint:'后端执行Hash运算保护数据'}],
-extend:'bcrypt/argon2会自动加盐(salt)——同一密码每次Hash结果不同，防止彩虹表攻击。SHA-256/SHA-512是通用校验算法（不适合密码，太快易暴力破解）。MD5已不安全，不要用于密码存储。',
+extend:{"type":"steps","title":"密码哈希完整流程","steps":["① 用户注册 → 前端发送明文密码到后端（通过HTTPS加密传输）","② 后端生成盐值(salt) → bcrypt.hash(\"password\", 10) 中的 10 是 salt 轮数，越大越安全但越慢","③ 哈希存储 → 得到 \"$2b$10$X7z...\" 存入数据库，原始密码丢弃，永不保存明文","④ 用户登录 → 前端发送密码，后端用 bcrypt.compare() 比较哈希值","⑤ 验证结果 → 哈希匹配则登录成功，不匹配则拒绝。全程不需要还原密码"]},
 q:[{q:'为什么存用户密码要用 Hash？',o:['Hash后占用空间更小','Hash不可逆，数据库泄露也无法还原密码','Hash后更容易记忆','浏览器只能发送Hash格式'],a:1,e:'Hash 核心特性是不可逆。黑客拿到数据库，也无法从 Hash 值反推原始密码。'},{q:'下载软件后官网提示"SHA-256: a3f8..."，这个Hash值的作用是？',o:['给文件加密防止被读取','验证文件完整性，确认未被篡改','压缩文件减小体积','记录文件的创建时间'],a:1,e:'文件Hash就是文件指纹——哪怕改动1个字节，Hash值就完全不同，可验证下载是否完整。'},{q:'Hash 和 加密 的本质区别是？',o:['Hash更安全，加密不安全','加密可以解密还原，Hash是单向不可逆','Hash速度更快，没有其他区别','它们完全相同'],a:1,e:'加密是双向的（有密钥可还原），Hash是单向的（不可逆）。密码必须用Hash，不能用加密。'}]},
 
 {id:'cookie',name:'Cookie/Session',en:'Cookie / Session',
 t:{b:'让网站"记住你是谁"的两种机制。',a:'Cookie 像商场给你的会员卡（存在你手上）；Session 像后台的会员档案（存在服务器上）。',u:'登录后不需要每个页面重新输密码——靠 Cookie/Session 维持登录状态。',c:'// 服务端设置 Cookie\nres.cookie("sessionId", "abc123", {\n  httpOnly: true,  // JS无法读取，更安全\n  maxAge: 86400000 // 1天后过期\n});\n// 浏览器后续请求自动带上这个 Cookie',p:'传统：Session+Cookie 配合；现代：JWT Token（也常存在Cookie里）。',x:'Cookie 存在浏览器端（最大4KB），Session 存在服务器端。常配合使用但不是一回事。'},
 related:[{id:'hash',hint:'Session ID通常经过Hash处理'},{id:'api',hint:'API请求通过Cookie传递身份'},{id:'backend',hint:'后端验证Cookie/Session状态'}],
-extend:'JWT(JSON Web Token)是无状态替代方案——把用户信息签名后直接存Cookie，服务器不需要存Session；httpOnly标志防止XSS窃取Cookie；SameSite属性防CSRF攻击；OAuth2是第三方登录（微信/Google登录）的标准协议。',
+extend:{"type":"list","title":"Cookie 安全属性","items":[{"name":"httpOnly","desc":"禁止 JavaScript 读取 Cookie，防止 XSS 攻击窃取登录凭证"},{"name":"Secure","desc":"只在 HTTPS 连接中发送 Cookie，防止中间人窃听"},{"name":"SameSite=Strict","desc":"禁止跨站请求携带 Cookie，防止 CSRF（跨站请求伪造）攻击"},{"name":"Max-Age / Expires","desc":"设置过期时间，不设置则为\"会话Cookie\"（关闭浏览器即消失）"},{"name":"Domain / Path","desc":"限制 Cookie 的作用范围，如只在 /api 路径下发送"}]},
 q:[{q:'Cookie 和 Session 的关键区别是？',o:['Cookie比Session更安全','Cookie存在浏览器端，Session存在服务器端','Session只能存数字','它们完全相同'],a:1,e:'Cookie 是浏览器端小数据块，Session 是服务器端会话信息，通过 Cookie 中的 Session ID 关联。'},{q:'用户勾选"记住我30天"，网站最可能用了什么技术？',o:['把密码存在localStorage','设置一个30天后过期的持久Cookie','用Session（关闭浏览器自动消失）','把用户名写在URL里'],a:1,e:'持久Cookie设置maxAge/Expires，浏览器关闭后仍保留。Session默认随浏览器关闭消失。'},{q:'JWT 相比传统 Session+Cookie 方案的主要优势是？',o:['JWT加密更强，Session不加密','JWT无状态，服务器无需存储会话数据，利于水平扩展','JWT存储容量更大','JWT不需要Cookie就能工作'],a:1,e:'传统Session需服务器存储（多台服务器要共享存储）；JWT把信息签名后放客户端，服务器无状态，天然支持分布式。'}]}
 ]},
 {name:'Next.js 框架',cards:[
 {id:'nextjs',name:'Next.js',en:'Next.js',
 t:{b:'基于React的全栈Web框架，帮你快速构建现代网站。',a:'React是"发动机"，Next.js是"整辆车"——路由、渲染、API都帮你装好了。',u:'用Next.js一个项目搞定：页面+后端API+数据库连接，不用分开建项目。',c:'# 一条命令创建 Next.js 项目\nnpx create-next-app@latest my-shop\n\n# 项目自动包含：\n# - 页面路由系统\n# - 服务端渲染\n# - API 接口支持',p:'Next.js + Vercel（一键部署）+ Tailwind CSS（样式）是最流行的技术栈。',x:'Next.js ≠ React。React是UI库（只管界面），Next.js是基于React的全栈框架。'},
 related:[{id:'frontend',hint:'构建前端页面'},{id:'fullstack',hint:'支持全栈开发'},{id:'nodejs',hint:'运行在Node.js上'}],
-extend:'App Router vs Pages Router：App Router是Next.js 13+新范式，支持Server Components；Pages Router是旧版。Vercel是Next.js官方部署平台，零配置一键上线。Server Components默认在服务器渲染，减少客户端JS体积。',
+extend:{"type":"table","title":"全栈框架对比","headers":["","Next.js","Create React App","Nuxt.js"],"rows":[["基于","React","React","Vue"],["渲染方式","SSR/SSG/ISR/CSR全支持","仅CSR","SSR/SSG/CSR"],["路由","文件系统自动路由","需手动配React Router","文件系统自动路由"],["后端API","内置 API Routes","❌ 不支持","内置 server routes"],["部署","Vercel 一键部署","需自配服务器","各平台均支持"],["适合","全栈项目/SEO网站","纯前端SPA应用","Vue 技术栈全栈"]]},
 q:[{q:'Next.js和React的核心区别是什么？',o:['Next.js是React的竞争对手','React只是UI库，Next.js是基于React的全栈框架','Next.js只能做后端，React只能做前端','两者完全相同，只是名字不同'],a:1,e:'React专注UI渲染（只管界面），Next.js在React基础上加了路由、SSR、API等全栈能力，就像发动机vs整辆车。'},
 {q:'你要独立开发一个包含用户登录、商品展示和支付的电商网站，最合适的选择是？',o:['只用React，前后端完全分离','用Next.js，前端页面+API路由在一个项目里搞定','用Vue.js，比React更适合电商','用纯HTML+CSS，最简单'],a:1,e:'Next.js支持在同一项目中写前端页面和后端API，非常适合独立开发者快速搭建全栈应用，无需维护两个独立项目。'},
 {q:'Next.js相比Create React App（CRA）最大的优势是什么？',o:['Next.js代码量更少','Next.js内置路由、SSR和API支持，CRA只是纯前端SPA','Next.js运行更快','Next.js对初学者更友好'],a:1,e:'CRA创建的是纯客户端渲染的SPA，没有路由和后端能力；Next.js内置文件路由、服务端渲染和API路由，开箱即用。'}]},
@@ -282,7 +299,7 @@ q:[{q:'Next.js和React的核心区别是什么？',o:['Next.js是React的竞争�
 {id:'route',name:'路由/API路由',en:'Route / API Route',
 t:{b:'Route是URL与页面的映射；API Route是URL与后端接口的映射。',a:'像大楼的楼层指引——/about去"关于我们"，/products去"商品展示"。',u:'在Next.js中创建文件就自动生成路由，不需要手动配置。',c:'// 文件路径 → URL 路由（自动映射）\npages/index.js        → /\npages/about.js        → /about\npages/products/[id].js → /products/1, /products/2\npages/api/users.js    → /api/users（后端API）',p:'页面路由（pages/xxx.js）+ API路由（pages/api/xxx.js）+ 动态路由（[id].js）。',x:'Route不是文件或组件，而是"URL路径→内容"的映射关系。文件系统路由是Next.js特色。'},
 related:[{id:'nextjs',hint:'Next.js的核心特性'},{id:'api',hint:'API路由提供后端接口'},{id:'backend',hint:'API路由属于后端逻辑'}],
-extend:'动态路由[id].js捕获单个参数，catch-all路由[...slug].js捕获多级路径。App Router中route.js替代API路由，支持GET/POST等HTTP方法导出。Route Groups用()包裹目录名，不影响URL但可共享Layout。',
+extend:{"type":"list","title":"Next.js 路由类型","items":[{"name":"静态路由 pages/about.js","desc":"固定URL路径 /about，一个文件对应一个页面"},{"name":"动态路由 pages/posts/[id].js","desc":"匹配 /posts/1、/posts/abc 等，id 通过 useRouter 获取"},{"name":"全捕获路由 pages/docs/[...slug].js","desc":"匹配 /docs/a/b/c 任意深度，slug 是数组 [\"a\",\"b\",\"c\"]"},{"name":"API 路由 pages/api/users.js","desc":"后端接口，处理 req/res，不是页面，返回 JSON 数据"},{"name":"路由组 (app router) (group)/layout.js","desc":"用括号分组共享 Layout，不影响 URL 路径"}]},
 q:[{q:'在Next.js中创建pages/api/users.js文件后，访问什么URL可以调用它？',o:['/users','/api/users','/pages/api/users','/backend/users'],a:1,e:'Next.js的文件系统路由直接映射文件路径，pages/api/目录下的文件自动成为后端API接口，URL就是/api/文件名。'},
 {q:'你需要商品详情页，URL格式为/products/123、/products/456等，文件应该命名为？',o:['pages/products/id.js','pages/products/[id].js','pages/products/{id}.js','pages/products/$id.js'],a:1,e:'Next.js用方括号[id]表示动态路由参数，文件[id].js会匹配/products/任意值，通过router.query.id获取参数。'},
 {q:'pages/about.js和pages/api/about.js的本质区别是什么？',o:['两个文件功能完全相同','pages/about.js是前端页面，pages/api/about.js是后端API接口','pages/api/about.js会报错，api目录不能有about文件','前者用React，后者用Node.js但功能一样'],a:1,e:'pages/目录下的js返回React组件（页面），pages/api/目录下的js返回JSON数据（后端接口），浏览器访问/api/about得到数据而非页面。'}]},
@@ -290,7 +307,7 @@ q:[{q:'在Next.js中创建pages/api/users.js文件后，访问什么URL可以调
 {id:'layout',name:'布局/Layout',en:'Layout',
 t:{b:'多个页面共享的布局模板——导航栏、侧边栏、页脚等公共部分。',a:'就像书的装帧——封面样式、页眉页脚每一页都一样，只有正文内容在变。',u:'网站的顶部导航和底部版权信息在每个页面都一样——这就是Layout。',c:'// layout.js\nexport default function Layout({ children }) {\n  return (\n    <>\n      <nav>顶部导航栏</nav>\n      <main>{children}</main>\n      <footer>© 2024 My Site</footer>\n    </>\n  );\n}',p:'根Layout（全站共用）+ 嵌套Layout（某些页面组专用，如后台管理有侧边栏）。',x:'Layout是持久化的——切换页面时Layout不重新渲染，只有{children}内容在变。'},
 related:[{id:'component',hint:'Layout本身是组件'},{id:'nextjs',hint:'Next.js内置Layout机制'},{id:'route',hint:'不同路由可嵌套不同Layout'}],
-extend:'根Layout（app/layout.js）包裹整个应用，必须包含html和body标签。嵌套Layout仅作用于某个目录下的路由。template.js与layout.js类似但每次导航都重新挂载，适合需要重置状态的场景（如动画）。',
+extend:{"type":"defs","title":"Layout 核心概念","defs":[{"icon":"🏠","term":"根 Layout (app/layout.js)","desc":"整个网站的外壳，包含 <html><body> 标签、全局导航栏和页脚"},{"icon":"📂","term":"嵌套 Layout","desc":"子目录的 layout.js 嵌套在父级内部。如 /dashboard 有自己的侧边栏 Layout"},{"icon":"🔄","term":"template.js","desc":"和 layout 类似但每次导航都重新渲染（layout 持久化不重渲染）"},{"icon":"📋","term":"metadata API","desc":"在 layout 中导出 metadata 对象设置页面标题和描述（SEO）"}]},
 q:[{q:'Next.js中Layout组件的主要作用是什么？',o:['只用于设置页面标题','定义多个页面共享的导航栏、页脚等公共结构','替代CSS文件来写样式','只在首页使用的特殊组件'],a:1,e:'Layout提取各页面重复出现的结构（导航、侧边栏、页脚），{children}是可变的页面内容，实现"公共部分写一次，到处复用"。'},
 {q:'你的网站有普通用户页面（带顶部导航）和后台管理页面（带侧边栏），应该怎么处理？',o:['所有页面共用一个Layout，手动显示/隐藏侧边栏','创建两个Layout，分别用嵌套路由应用到不同页面组','不用Layout，在每个页面手动复制导航代码','后台页面不能有Layout'],a:1,e:'嵌套Layout正是为此设计：根Layout做最基础的结构，然后在/admin路由下创建专属Layout添加侧边栏，互不干扰。'},
 {q:'layout.js和template.js的核心区别是什么？',o:['template.js可以有样式，layout.js不能','Layout在页面切换时保持状态不重渲染，Template每次导航都重新挂载','两者完全相同可以互换','layout.js只能用在根目录'],a:1,e:'Layout持久化保留状态（切换页面不重置），适合导航栏；Template每次导航重新创建实例，适合需要重置状态或触发入场动画的场景。'}]},
@@ -298,7 +315,7 @@ q:[{q:'Next.js中Layout组件的主要作用是什么？',o:['只用于设置页
 {id:'component',name:'组件/Component',en:'Component',
 t:{b:'可复用的UI积木块——按钮、卡片、表单都可以是组件。',a:'就像乐高积木——每块积木独立完整，可以自由组合拼出各种造型。',u:'写一个ProductCard组件，复用100次——改一处代码，100个卡片全更新。',c:'// 商品卡片组件\nfunction ProductCard({ name, price }) {\n  return (\n    <div className="card">\n      <h3>{name}</h3>\n      <p>¥{price}</p>\n      <button>加入购物车</button>\n    </div>\n  );\n}\n// 复用：\n<ProductCard name="iPhone" price={9999} />\n<ProductCard name="iPad" price={5999} />',p:'组件通过props接收数据（父传子），是React/Vue最核心的概念。',x:'组件 ≠ 页面。一个页面由多个组件组成。组件强调"复用"和"封装"。'},
 related:[{id:'layout',hint:'Layout是特殊的组件'},{id:'nextjs',hint:'Next.js页面由组件构成'},{id:'frontend',hint:'前端开发核心单元'}],
-extend:'Server Components（默认）在服务端渲染无JS发送到客户端，适合展示型内容；Client Components（"use client"）在浏览器运行，支持交互和状态。Props是父传子的单向数据流，State是组件内部状态。组合优于继承是React设计哲学。',
+extend:{"type":"defs","title":"组件核心概念","defs":[{"icon":"📨","term":"Props（属性）","desc":"父组件传给子组件的数据，只读不可修改。如 <Card title=\"你好\" />"},{"icon":"🔄","term":"State（状态）","desc":"组件自己管理的数据，可修改，修改后自动重新渲染。如 const [count, setCount] = useState(0)"},{"icon":"🖥️","term":"Server Component","desc":"Next.js 默认组件，在服务端渲染，不能用 useState/onClick 等浏览器API"},{"icon":"💻","term":"Client Component","desc":"文件顶部加 \"use client\"，在浏览器渲染，可以用交互功能和状态"}]},
 q:[{q:'React/Next.js中"组件"的核心特征是什么？',o:['只能用于显示图片','可复用的UI单元，接收props返回JSX界面','必须连接数据库','每个组件只能使用一次'],a:1,e:'组件封装了UI结构和逻辑，通过props接收外部数据，可以在任何地方多次使用，修改一处全局生效，是前端开发的基本构建块。'},
 {q:'你的电商网站有50个商品，每个显示图片、名称、价格和购买按钮，最佳实践是？',o:['写50个不同的HTML文件','写一个ProductCard组件，传入不同的props复用50次','把所有商品写在一个超长的JSX里','用CSS控制不同商品的显示'],a:1,e:'组件复用是核心价值：一个ProductCard组件，通过不同的props（name、price、image）渲染不同商品，维护成本极低——改样式只需改一处。'},
 {q:'props和state的本质区别是什么？',o:['props用于样式，state用于数据','props是外部传入（只读），state是组件内部管理（可变）','state比props功能更强大应该总是用state','两者完全相同可以互换'],a:1,e:'Props是父组件传给子组件的数据，子组件不能修改（单向数据流）；State是组件自己管理的内部状态，可以用setState修改，触发重新渲染。'}]},
@@ -306,7 +323,7 @@ q:[{q:'React/Next.js中"组件"的核心特征是什么？',o:['只能用于显�
 {id:'ssr',name:'SSR/CSR/ISR',en:'SSR / CSR / ISR',
 t:{b:'三种网页渲染策略——页面内容在哪里、什么时候生成。',a:'CSR=自助餐（食材端上来你自己组装）；SSR=点菜（厨房做好端上来）；ISR=预制菜（提前做好，定期更新）。',u:'博客用ISR（快+SEO好），后台管理用CSR（交互多），商品详情用SSR（数据实时）。',c:'// CSR：浏览器端渲染\nuseEffect(() => { fetchData() }, []);\n\n// SSR：服务端每次请求都渲染\nexport async function getServerSideProps() {\n  const data = await fetch("...");\n  return { props: { data } };\n}\n\n// ISR：静态生成 + 定时更新\nexport async function getStaticProps() {\n  return { props:{data}, revalidate: 60 };\n}',p:'Next.js支持同一项目混合使用SSR/CSR/ISR/SSG，按页面需求选择。',x:'SSR不一定"更好"。SSR利于SEO但服务器压力大；CSR首次加载慢但交互流畅。按场景选。'},
 related:[{id:'nextjs',hint:'Next.js支持多种渲染策略'},{id:'component',hint:'组件在不同环境渲染'},{id:'frontend',hint:'影响前端性能和SEO'}],
-extend:'Streaming SSR结合React Suspense实现边生成边传输，改善TTFB。Edge Rendering在CDN边缘节点执行，延迟更低。Next.js 13+ App Router默认Server Components实现零JS的服务端渲染。SSG（静态生成）是ISR的特例（revalidate=∞）。',
+extend:{"type":"table","title":"渲染策略对比","headers":["","SSR","CSR","ISR","SSG"],"rows":[["渲染位置","服务器","浏览器","服务器(缓存)","构建时"],["首屏速度","⚡ 快","🐢 慢","⚡ 快","⚡ 最快"],["SEO","✅ 友好","❌ 不友好","✅ 友好","✅ 友好"],["数据新鲜度","🔥 实时","🔥 实时","⏱️ 定时更新","❄️ 构建时固定"],["服务器压力","😰 大","😊 无","😊 小","😊 无"],["典型场景","商品详情页","后台管理系统","博客/新闻","文档/帮助中心"]]},
 q:[{q:'CSR（客户端渲染）的页面内容在哪里生成？',o:['数据库服务器','CDN节点','用户的浏览器','Next.js服务器'],a:2,e:'CSR（Client-Side Rendering）中，服务器只发送空HTML壳和JS，浏览器下载执行JS后才渲染内容——所以内容在用户浏览器中生成，首屏较慢且不利于SEO。'},
 {q:'你在做一个新闻博客，文章每小时更新一次，需要SEO友好且加载快，应该选哪种渲染策略？',o:['CSR——在浏览器动态加载内容','SSR——每次请求都重新渲染','ISR——静态生成+每小时revalidate更新','SSG——纯静态不需要更新'],a:2,e:'ISR（增量静态再生）完美契合：页面预先静态生成（快+SEO好），设置revalidate:3600每小时重新生成，兼顾性能和内容新鲜度。'},
 {q:'SSG和ISR的核心区别是什么？',o:['SSG只能用于博客，ISR可以用于任何网站','SSG在构建时生成后永不更新，ISR可以设置定时重新生成','ISR比SSG更慢','两者完全相同'],a:1,e:'SSG（Static Site Generation）在build时生成静态页面，部署后内容固定；ISR增加了revalidate参数，允许页面在后台按设定时间间隔重新生成，内容可以自动更新。'}]},
@@ -315,7 +332,7 @@ q:[{q:'CSR（客户端渲染）的页面内容在哪里生成？',o:['数据库�
 {id:'nodejs',name:'Node.js',en:'NodeJS',
 t:{b:'让JavaScript能在服务器上运行的运行时环境。',a:'JS原本只能在浏览器里跑（鱼在鱼缸里）；Node.js让它能在服务器上跑（把鱼放进大海）。',u:'用Node.js写后端API服务、构建工具（Webpack/Vite）、命令行工具。',c:'// Node.js 创建 HTTP 服务器\nconst http = require("http");\nhttp.createServer((req, res) => {\n  res.writeHead(200);\n  res.end("Hello World!");\n}).listen(3000);\n// 访问 http://localhost:3000',p:'Node.js + Express（后端框架）+ npm（包管理）是经典后端技术栈。',x:'Node.js不是编程语言！是运行环境。语言是JavaScript，Node.js让JS能运行在浏览器之外。'},
 related:[{id:'npm',hint:'npm是Node.js的包管理器'},{id:'backend',hint:'Node.js是后端运行环境'},{id:'fullstack',hint:'支持JS全栈开发'}],
-extend:'事件循环（Event Loop）是Node.js处理并发的核心机制，单线程非阻塞I/O。V8引擎是Google开发的JS执行引擎，Node.js基于V8。CommonJS（require）是Node.js原生模块系统，ESM（import）是现代标准。Deno是Rust编写的现代替代品（内置TypeScript），Bun是极速JS运行时（Zig编写，比Node快3倍）。',
+extend:{"type":"defs","title":"Node.js 核心机制","defs":[{"icon":"🔄","term":"事件循环 (Event Loop)","desc":"单线程非阻塞I/O：遇到耗时操作不等待，先处理其他请求，操作完成后回调通知"},{"icon":"🚀","term":"V8 引擎","desc":"Google 开发的 JS 执行引擎，把 JS 编译成机器码直接运行，Chrome 也用它"},{"icon":"📦","term":"CommonJS vs ESM","desc":"require() 是 Node 原生模块系统；import/export 是现代 ES 标准，推荐新项目用 ESM"},{"icon":"⚔️","term":"Deno / Bun","desc":"Deno：Node创始人重写，内置 TypeScript；Bun：Zig编写，速度极快。但 Node 生态仍最成熟"}]},
 q:[{q:'Node.js的核心作用是什么？',o:['一种新的编程语言','让JavaScript能在服务器（浏览器之外）运行的运行时环境','一个前端UI框架','一个数据库管理系统'],a:1,e:'Node.js是基于Chrome V8引擎的JavaScript运行时，打破了JS只能在浏览器运行的限制，让开发者用同一种语言（JavaScript）写前端和后端。'},
 {q:'你需要写一个实时聊天应用的后端，处理大量并发WebSocket连接，应该选哪个运行时？',o:['PHP——最成熟稳定','Node.js——事件驱动非阻塞I/O非常适合高并发实时应用','Java——企业级最可靠','Python——代码最简洁'],a:1,e:'Node.js的事件循环和非阻塞I/O模型天生适合高并发I/O密集型应用（如聊天、实时推送）。单线程事件驱动避免了多线程的上下文切换开销。'},
 {q:'Node.js、Deno和Bun的主要区别是什么？',o:['三者完全相同只是名字不同','Node.js最成熟生态最大；Deno内置TypeScript和安全沙箱；Bun极速但生态较新','Deno是Node.js的旧版本','Bun只能运行在Windows上'],a:1,e:'Node.js（2009年，最成熟，npm生态最大）；Deno（2018年，Ryan Dahl重写，内置TS/安全权限/标准库）；Bun（2022年，Zig编写，速度极快，兼容Node.js API）。'}]}
@@ -396,7 +413,7 @@ h+=secCode('💻 代码示例',t.c);
 h+=sec('🔗 常见搭配',t.p);
 h+=sec('⚠️ 易混淆',t.x);
 if(DIAGRAMS[c.id]){h+=`<div class="section"><div class="section-label">📊 知识图解</div>${DIAGRAMS[c.id]}</div>`;}
-if(c.extend){h+=`<div class="extend-panel"><button class="extend-toggle" onclick="toggleExtend(this)">📖 扩展知识 <span>▼</span></button><div class="extend-content">${esc(c.extend)}</div></div>`;}
+if(c.extend){h+=`<div class="extend-panel"><button class="extend-toggle" onclick="toggleExtend(this)">📖 扩展知识 <span>▼</span></button>`+renderExtend(c.extend)+`</div>`;}
 if(c.related){h+=`<div class="related-box"><div class="section-label">🔗 相关概念</div><div class="related-tags">`;c.related.forEach(r=>{h+=`<span class="related-tag" title="${esc(r.hint)}">${findName(r.id)} → ${esc(r.hint)}</span>`;});h+=`</div></div>`;}
 h+=`</div><button class="btn btn-primary" style="margin-top:16px" onclick="render('quiz',{gi:${gi},ci:${ci},qi:0})">我学会了，开始答题 →</button>`;
 $.innerHTML=h;
@@ -411,6 +428,16 @@ return `<div class="section"><div class="section-label">${label}</div><pre><code
 }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function toggleExtend(btn){const c=btn.nextElementSibling;c.classList.toggle('open');btn.querySelector('span').textContent=c.classList.contains('open')?'▲':'▼';}
+function renderExtend(ext){
+if(typeof ext==='string')return '<div class="extend-content">'+esc(ext)+'</div>';
+if(!ext||!ext.type)return '';
+var h='<div class="extend-content"><div class="ext-title">'+esc(ext.title||'')+'</div>';
+if(ext.type==='table'){h+='<table class="ext-table"><thead><tr>';ext.headers.forEach(function(d){h+='<th>'+esc(d)+'</th>';});h+='</tr></thead><tbody>';ext.rows.forEach(function(r){h+='<tr>';r.forEach(function(c){h+='<td>'+esc(c)+'</td>';});h+='</tr>';});h+='</tbody></table>';}
+else if(ext.type==='list'){h+='<ul class="ext-list">';ext.items.forEach(function(it){h+='<li><span class="item-name">'+esc(it.name)+'</span> '+esc(it.desc)+'</li>';});h+='</ul>';}
+else if(ext.type==='steps'){h+='<ol class="ext-steps">';ext.steps.forEach(function(s){h+='<li>'+esc(s)+'</li>';});h+='</ol>';}
+else if(ext.type==='defs'){h+='<div class="ext-defs">';ext.defs.forEach(function(d){h+='<div class="ext-def"><span class="def-icon">'+d.icon+'</span><div><span class="def-term">'+esc(d.term)+' </span><span class="def-desc">'+esc(d.desc)+'</span></div></div>';});h+='</div>';}
+h+='</div>';return h;}
+
 function findName(id){for(const g of GROUPS)for(const c of g.cards)if(c.id===id)return c.name;return id;}
 function getQuiz(c,qi){return Array.isArray(c.q)?c.q[qi]:c.q;}
 function getQuizLen(c){return Array.isArray(c.q)?c.q.length:1;}
