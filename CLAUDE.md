@@ -14,7 +14,7 @@
 
 ## 环境限制规则
 
-7. **HTML 文件交付路径：** 完成的 HTML 文件必须同步复制到用户本地路径 `/Users/solomon/Documents/claude space/HTML` 目录下。
+7. **HTML 文件交付方式：** 云端容器无法直接写入用户 Mac 本地路径。交付方式为：推送到 GitHub 仓库，引导用户从 GitHub 下载文件。不要用 `cp` 到 `/Users/...` 路径——那只会在容器内创建假目录。
 8. **不要尝试 `xdg-open` 或 `open` 命令。** 无 GUI 环境，这些命令不会生效。
 
 ## 心跳与容错规则
