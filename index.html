@@ -6,86 +6,104 @@
 <title>编程知识卡片</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--primary:#4F46E5;--primary-light:#818CF8;--green:#10B981;--red:#EF4444;--bg:#F3F4F6;--card:#FFFFFF;--text:#1F2937;--text2:#6B7280;--shadow:0 2px 8px rgba(0,0,0,0.08)}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
-#app{max-width:640px;margin:0 auto;padding:16px;min-height:100vh}
-.header{text-align:center;padding:24px 0}
-.header h1{font-size:24px;margin-bottom:8px;color:var(--primary)}
-.header p{color:var(--text2);font-size:14px}
-.progress-bar{background:#E5E7EB;border-radius:999px;height:8px;margin:16px 0;overflow:hidden}
-.progress-bar .fill{background:linear-gradient(90deg,var(--primary),var(--primary-light));height:100%;border-radius:999px;transition:width .4s ease}
-.progress-text{font-size:12px;color:var(--text2);text-align:right;margin-bottom:16px}
-.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;transition:all .2s;min-height:48px;text-align:center}
-.btn-primary{background:var(--primary);color:#fff}
-.btn-primary:hover{background:#4338CA}
-.btn-secondary{background:#E5E7EB;color:var(--text)}
-.btn-secondary:hover{background:#D1D5DB}
-.btn:active{transform:scale(0.97)}
-.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
-.card h2{font-size:18px;margin-bottom:4px}
-.card .en{font-size:13px;color:var(--text2);margin-bottom:16px}
-.group-card{cursor:pointer;transition:all .2s;border:2px solid transparent;display:flex;align-items:center;justify-content:space-between}
-.group-card:hover{border-color:var(--primary-light);transform:translateY(-2px)}
-.group-card .status{font-size:13px;color:var(--text2)}
-.group-card .status.done{color:var(--green)}
-.section{margin-bottom:16px}
-.section-label{font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.section-content{font-size:14px;line-height:1.7;color:var(--text)}
-pre{background:#1E1E1E;color:#D4D4D4;padding:14px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.5;margin-top:6px;font-family:"SF Mono",Monaco,"Cascadia Code",Consolas,monospace;-webkit-overflow-scrolling:touch}
-.quiz-box{background:var(--card);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-.quiz-box h3{font-size:16px;margin-bottom:16px;line-height:1.5}
-.option-btn{display:block;width:100%;padding:14px 16px;margin-bottom:10px;border:2px solid #E5E7EB;border-radius:12px;background:#fff;font-size:14px;text-align:left;cursor:pointer;transition:all .15s;min-height:48px;line-height:1.4}
-.option-btn:hover{border-color:var(--primary-light);background:#F5F3FF}
-.option-btn:active{transform:scale(0.98)}
-.option-btn.selected{border-color:var(--primary);background:#EEF2FF}
-.option-btn.correct{border-color:var(--green);background:#ECFDF5;color:#065F46}
-.option-btn.wrong{border-color:var(--red);background:#FEF2F2;color:#991B1B}
-.option-btn:disabled{cursor:default;opacity:1}
-.feedback{margin-top:16px;padding:14px;border-radius:12px;font-size:14px;line-height:1.6}
-.feedback.correct{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
-.feedback.wrong{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
-.btn-row{margin-top:16px;display:flex;gap:10px}
-.btn-row .btn{flex:1}
-.back-btn{background:none;border:none;color:var(--primary);font-size:14px;cursor:pointer;padding:8px 0;margin-bottom:12px;display:flex;align-items:center;gap:4px}
-.score-card{text-align:center;padding:32px 20px}
-.score-card .big{font-size:48px;font-weight:700;color:var(--primary);margin:16px 0}
-.score-card .label{color:var(--text2);font-size:14px}
-.celebration{font-size:48px;margin-bottom:16px}
-.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
-.tag-done{background:#ECFDF5;color:#065F46}
-.tag-todo{background:#F3F4F6;color:#9CA3AF}
-@keyframes fadeSlideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.animate-in{animation:fadeSlideUp .35s ease-out}
-.shake{animation:shake .4s ease}
-.bounce{animation:bounce .3s ease}
-.related-box{margin-top:16px;padding-top:16px;border-top:1px solid #E5E7EB}
-.related-box .section-label{margin-bottom:10px}
-.related-tags{display:flex;flex-wrap:wrap;gap:8px}
-.related-tag{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#EEF2FF;color:var(--primary);font-size:12px;cursor:pointer;border:1px solid #C7D2FE;transition:all .15s}
-.related-tag:hover{background:#C7D2FE}
-.extend-panel{margin-top:12px;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
-.extend-toggle{width:100%;padding:12px 16px;background:#F9FAFB;border:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--primary);text-align:left;display:flex;justify-content:space-between;align-items:center}
-.extend-toggle:hover{background:#F3F4F6}
-.extend-content{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;font-size:13px;line-height:1.7;color:var(--text)}
-.extend-content.open{max-height:500px;padding:12px 16px}
-.quiz-dots{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
-.quiz-dot{width:10px;height:10px;border-radius:50%;background:#E5E7EB}
-.quiz-dot.active{background:var(--primary)}
+:root{--blue:#4285F4;--green:#34A853;--yellow:#FBBC04;--red:#EA4335;--bg:#FFFFFF;--surface:#F8F9FA;--border:#DADCE0;--text:#202124;--text2:#5F6368;--shadow:0 1px 3px rgba(60,64,67,0.15)}
+body{font-family:"Google Sans",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+#app{max-width:720px;margin:0 auto;padding:16px}
+.header h1{font-size:1.5rem;font-weight:600;color:var(--blue)}
+.header p{color:var(--text2);font-size:.9rem;margin-top:4px}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;margin:12px 0 4px}
+.progress-bar .fill{height:100%;background:var(--blue);border-radius:3px;transition:width .4s ease}
+.progress-text{font-size:.8rem;color:var(--text2);text-align:right}
+.btn{padding:8px 20px;border:none;border-radius:20px;font-family:inherit;font-size:.9rem;cursor:pointer;transition:all .2s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-secondary{background:var(--surface);color:var(--blue);border:1px solid var(--border)}
+.btn:active{transform:scale(.97);opacity:.85}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;margin:12px 0;box-shadow:var(--shadow)}
+.card h2{font-size:1.15rem;font-weight:600;color:var(--text);margin-bottom:6px}
+.card .en{color:var(--text2);font-size:.85rem;font-style:italic}
+.group-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:8px 0;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+.group-card:hover{box-shadow:0 2px 8px rgba(66,133,244,.15);border-color:var(--blue)}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.78rem;margin:2px 3px;background:var(--surface);color:var(--text2);border:1px solid var(--border)}
+.tag-done{background:#e6f4ea;color:var(--green);border-color:#a8d5b5}
+.tag-todo{background:#fce8e6;color:var(--red);border-color:#f5c2bf}
+.section{margin:14px 0}
+.section-label{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);margin-bottom:6px}
+.section-content{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:.88rem;color:var(--text)}
+pre{background:#2d2d2d;color:#f8f8f2;border-radius:8px;padding:14px;overflow-x:auto;font-size:.82rem;margin:8px 0}
+code{font-family:"JetBrains Mono","Fira Code",monospace;font-size:.82rem;background:#f1f3f4;padding:1px 5px;border-radius:3px;color:#d93025}
+.quiz-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin:12px 0}
+.quiz-box h3{font-size:1rem;font-weight:600;margin-bottom:14px;color:var(--text)}
+.option-btn{display:block;width:100%;padding:10px 14px;margin:6px 0;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);font-family:inherit;font-size:.9rem;text-align:left;cursor:pointer;transition:all .18s}
+.option-btn:hover{border-color:var(--blue);background:#e8f0fe}
+.option-btn.correct{border-color:var(--green);background:#e6f4ea;color:var(--green)}
+.option-btn.wrong{border-color:var(--red);background:#fce8e6;color:var(--red)}
+.option-btn:disabled{cursor:default;opacity:.8}
+.feedback{padding:10px 14px;border-radius:8px;margin-top:10px;font-size:.88rem;font-weight:500}
+.feedback.correct{background:#e6f4ea;color:var(--green)}
+.feedback.wrong{background:#fce8e6;color:var(--red)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--blue);background:none;border:none;font-family:inherit;font-size:.9rem;cursor:pointer;padding:6px 0;margin-bottom:8px}
+.score-card{text-align:center;padding:32px 20px;background:var(--surface);border-radius:14px;border:1px solid var(--border)}
+.score-card .big{font-size:3rem;font-weight:700;color:var(--blue)}
+.score-card .label{color:var(--text2);font-size:.9rem;margin-top:6px}
+.celebration{font-size:2rem;margin-bottom:8px}
+.related-box{margin:12px 0}
+.related-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.related-tag{padding:3px 12px;border-radius:14px;font-size:.8rem;background:var(--surface);color:var(--blue);border:1px solid var(--blue);cursor:pointer;transition:background .15s}
+.related-tag:hover{background:#e8f0fe}
+.extend-panel{margin:10px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.extend-toggle{width:100%;padding:10px 16px;background:var(--surface);border:none;font-family:inherit;font-size:.88rem;font-weight:600;text-align:left;cursor:pointer;color:var(--text2)}
+.extend-content{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.extend-content.open{max-height:600px}
+.quiz-dots{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.quiz-dot{width:12px;height:12px;border-radius:50%;background:var(--border);transition:background .2s}
+.quiz-dot.active{background:var(--blue)}
 .quiz-dot.done{background:var(--green)}
 .quiz-dot.wrong{background:var(--red)}
-@media(max-width:400px){
-  #app{padding:12px}
-  .card{padding:16px}
-  .header h1{font-size:20px}
-  pre{font-size:12px;padding:10px}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}70%{transform:translateY(-4px)}}
+.animate-in{animation:fadeSlideUp .35s ease both}
+.shake{animation:shake .4s ease}
+.bounce{animation:bounce .6s ease}
+.diagram-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin:12px 0;overflow-x:auto}
+.stack{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.stack-item{padding:10px 16px;text-align:center;font-size:.85rem;font-weight:600;border-radius:4px;color:#fff}
+.stack-item:nth-child(1){background:#4285F4}.stack-item:nth-child(2){background:#5a95f5}.stack-item:nth-child(3){background:#74a8f7}.stack-item:nth-child(4){background:#8ebcf8}
+.stack-arrow{text-align:center;color:var(--text2);font-size:.9rem;line-height:1.2}
+.stack-label{font-size:.75rem;color:var(--text2);text-align:right;margin-top:4px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:8px 0}
+.compare-card{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:14px}
+.compare-card:nth-child(1){border-top:3px solid var(--blue)}
+.compare-card:nth-child(2){border-top:3px solid var(--green)}
+.compare-card:nth-child(3){border-top:3px solid var(--yellow)}
+.compare-card:nth-child(4){border-top:3px solid var(--red)}
+.compare-card h4{font-size:.9rem;font-weight:700;margin-bottom:8px;color:var(--text)}
+.compare-card ul{padding-left:16px}
+.compare-card li{font-size:.82rem;color:var(--text2);margin:3px 0}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0}
+.flow-node{background:#e8f0fe;border:1.5px solid var(--blue);border-radius:8px;padding:7px 14px;font-size:.82rem;font-weight:600;color:var(--blue);white-space:nowrap}
+.flow-arrow{color:var(--blue);font-size:1.1rem;flex-shrink:0}
+.matrix{width:100%;border-collapse:collapse;font-size:.82rem}
+.matrix th{background:var(--blue);color:#fff;padding:8px 10px;text-align:left;font-weight:600}
+.matrix td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--text)}
+.matrix tr:nth-child(even) td{background:var(--surface)}
+.check{color:var(--green);font-weight:700;font-size:1rem}
+.cross{color:var(--red);font-weight:700;font-size:1rem}
+@media(max-width:500px){
+#app{padding:10px}
+.card{padding:14px}.quiz-box{padding:14px}
+.compare{grid-template-columns:1fr 1fr}
+.flow{flex-direction:column;align-items:flex-start}
+.flow-arrow{transform:rotate(90deg);align-self:center}
+.score-card .big{font-size:2.2rem}
 }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
+const DIAGRAMS={'fullstack':'<div class="diagram-box"><div class="stack"><div class="stack-item" style="background:#4285F4;color:#fff">🌐 浏览器<div class="stack-label">用户看到的界面</div></div><div class="stack-arrow">↕</div><div class="stack-item" style="background:#34A853;color:#fff">🎨 前端 (React/Vue)<div class="stack-label">交互与渲染</div></div><div class="stack-arrow">↕</div><div class="stack-item" style="background:#FBBC04;color:#333">🔌 API 接口层<div class="stack-label">数据通信协议</div></div><div class="stack-arrow">↕</div><div class="stack-item" style="background:#EA4335;color:#fff">⚙️ 后端服务<div class="stack-label">业务逻辑处理</div></div><div class="stack-arrow">↕</div><div class="stack-item" style="background:#4285F4;color:#fff">🗄️ 数据库<div class="stack-label">持久化存储数据</div></div></div></div>','frontend':'<div class="diagram-box"><div class="compare"><div class="compare-card" style="border-top:4px solid #4285F4"><strong>HTML</strong><div style="color:#4285F4;font-size:.85em">结构骨架</div><ul style="font-size:.8em"><li>定义页面骨架</li><li>标签与语义</li></ul></div><div class="compare-card" style="border-top:4px solid #34A853"><strong>CSS</strong><div style="color:#34A853;font-size:.85em">视觉样式</div><ul style="font-size:.8em"><li>颜色与排版</li><li>布局 Flex/Grid</li></ul></div><div class="compare-card" style="border-top:4px solid #FBBC04"><strong>JavaScript</strong><div style="color:#b8860b;font-size:.85em">交互行为</div><ul style="font-size:.8em"><li>用户交互</li><li>动态数据</li></ul></div></div></div>','backend':'<div class="diagram-box"><table class="matrix" style="width:100%"><thead><tr><th style="background:#4285F4;color:#fff;padding:6px">对比</th><th style="background:#34A853;color:#fff;padding:6px">Node.js</th><th style="background:#FBBC04;color:#333;padding:6px">Java</th><th style="background:#EA4335;color:#fff;padding:6px">Python</th></tr></thead><tbody><tr style="background:#f8f9fa"><td style="padding:5px;font-weight:600">速度</td><td>⚡快</td><td>🚀极快</td><td>🐢较慢</td></tr><tr><td style="padding:5px;font-weight:600">学习</td><td>✅平缓</td><td>❗陡峭</td><td>✅平缓</td></tr><tr style="background:#f8f9fa"><td style="padding:5px;font-weight:600">适合</td><td>实时应用</td><td>企业系统</td><td>AI/数据</td></tr></tbody></table></div>','api':'<div class="diagram-box"><div class="flow"><div class="flow-node" style="background:#4285F4;color:#fff">💻 客户端</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#FBBC04;color:#333">📤 发送请求</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#34A853;color:#fff">🖥️ 服务器</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#EA4335;color:#fff">📥 返回JSON</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#4285F4;color:#fff">💻 渲染页面</div></div></div>','vcs':'<div class="diagram-box"><div class="flow"><div class="flow-node" style="background:#4285F4;color:#fff">📝 编辑</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#FBBC04;color:#333">git add</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#34A853;color:#fff">git commit</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#EA4335;color:#fff">git push</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#4285F4;color:#fff">☁️ GitHub</div></div></div>','npm':'<div class="diagram-box"><div class="compare"><div class="compare-card" style="border-top:4px solid #EA4335"><strong>npm</strong><div style="font-size:.85em;color:#EA4335">官方默认</div><ul style="font-size:.8em"><li>Node.js 内置</li><li>最广泛</li></ul></div><div class="compare-card" style="border-top:4px solid #4285F4"><strong>pnpm</strong><div style="font-size:.85em;color:#4285F4">节省空间</div><ul style="font-size:.8em"><li>速度最快</li><li>硬链接</li></ul></div><div class="compare-card" style="border-top:4px solid #34A853"><strong>yarn</strong><div style="font-size:.85em;color:#34A853">稳定可靠</div><ul style="font-size:.8em"><li>并行安装</li><li>离线支持</li></ul></div></div></div>','deps':'<div class="diagram-box"><div class="flow"><div class="flow-node" style="background:#4285F4;color:#fff">📋 package.json</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#FBBC04;color:#333">npm install</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#34A853;color:#fff">📁 node_modules</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#EA4335;color:#fff">import 使用</div></div></div>','database':'<div class="diagram-box"><table class="matrix" style="width:100%"><thead><tr><th style="background:#4285F4;color:#fff;padding:6px">对比</th><th style="background:#34A853;color:#fff;padding:6px">MySQL</th><th style="background:#FBBC04;color:#333;padding:6px">PostgreSQL</th><th style="background:#EA4335;color:#fff;padding:6px">MongoDB</th></tr></thead><tbody><tr style="background:#f8f9fa"><td style="padding:5px;font-weight:600">类型</td><td>关系型</td><td>关系型</td><td>文档型</td></tr><tr><td style="padding:5px;font-weight:600">SQL</td><td>✅标准</td><td>✅扩展</td><td>❌查询语言</td></tr><tr style="background:#f8f9fa"><td style="padding:5px;font-weight:600">适合</td><td>Web应用</td><td>复杂查询</td><td>灵活结构</td></tr></tbody></table></div>','cookie':'<div class="diagram-box"><div class="flow" style="flex-wrap:wrap"><div class="flow-node" style="background:#4285F4;color:#fff">👤 登录</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#34A853;color:#fff">🖥️ 创建Session</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#FBBC04;color:#333">🍪 发Cookie</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#EA4335;color:#fff">💾 浏览器存</div><div class="flow-arrow">→</div><div class="flow-node" style="background:#4285F4;color:#fff">📤 自动携带</div></div></div>','ssr':'<div class="diagram-box"><div class="compare"><div class="compare-card" style="border-top:4px solid #4285F4"><strong>SSR</strong><div style="color:#4285F4;font-size:.85em">服务端渲染</div><ul style="font-size:.8em"><li>SEO友好</li><li>首屏快</li></ul></div><div class="compare-card" style="border-top:4px solid #EA4335"><strong>CSR</strong><div style="color:#EA4335;font-size:.85em">客户端渲染</div><ul style="font-size:.8em"><li>交互强</li><li>首屏慢</li></ul></div><div class="compare-card" style="border-top:4px solid #34A853"><strong>ISR</strong><div style="color:#34A853;font-size:.85em">增量再生</div><ul style="font-size:.8em"><li>速度+新鲜</li><li>定时更新</li></ul></div></div></div>','component':'<div class="diagram-box"><div class="stack"><div class="stack-item" style="background:#4285F4;color:#fff">🗂️ Page 页面</div><div class="stack-arrow">↓ 包含</div><div class="stack-item" style="background:#34A853;color:#fff">📐 Layout 布局</div><div class="stack-arrow">↓ 包含</div><div class="stack-item" style="background:#FBBC04;color:#333">📦 Section 区块</div><div class="stack-arrow">↓ 包含</div><div class="stack-item" style="background:#EA4335;color:#fff">🃏 Card 卡片</div><div class="stack-arrow">↓ 包含</div><div class="stack-item" style="background:#4285F4;color:#fff">🔘 Button 按钮</div></div></div>','nodejs':'<div class="diagram-box"><div class="compare"><div class="compare-card" style="border-top:4px solid #34A853"><strong>Web 服务器</strong><ul style="font-size:.8em"><li>Express/Fastify</li><li>REST API</li></ul></div><div class="compare-card" style="border-top:4px solid #4285F4"><strong>CLI 工具</strong><ul style="font-size:.8em"><li>命令行程序</li><li>脚本自动化</li></ul></div><div class="compare-card" style="border-top:4px solid #FBBC04"><strong>构建工具</strong><ul style="font-size:.8em"><li>Webpack/Vite</li><li>打包代码</li></ul></div></div></div>'};
 const GROUPS=[
 {name:'开发角色',cards:[
 {id:'frontend',name:'前端/客户端',en:'Frontend / Client-side',
@@ -355,6 +373,7 @@ h+=sec('🔧 真实使用场景',t.u);
 h+=secCode('💻 代码示例',t.c);
 h+=sec('🔗 常见搭配',t.p);
 h+=sec('⚠️ 易混淆',t.x);
+if(DIAGRAMS[c.id]){h+=`<div class="section"><div class="section-label">📊 知识图解</div>${DIAGRAMS[c.id]}</div>`;}
 if(c.extend){h+=`<div class="extend-panel"><button class="extend-toggle" onclick="toggleExtend(this)">📖 扩展知识 <span>▼</span></button><div class="extend-content">${esc(c.extend)}</div></div>`;}
 if(c.related){h+=`<div class="related-box"><div class="section-label">🔗 相关概念</div><div class="related-tags">`;c.related.forEach(r=>{h+=`<span class="related-tag" title="${esc(r.hint)}">${findName(r.id)} → ${esc(r.hint)}</span>`;});h+=`</div></div>`;}
 h+=`</div><button class="btn btn-primary" style="margin-top:16px" onclick="render('quiz',{gi:${gi},ci:${ci},qi:0})">我学会了，开始答题 →</button>`;
