@@ -14,7 +14,7 @@
 
 ## 环境限制规则
 
-7. **不要启动 localhost 服务器。** 云端容器的端口本地浏览器无法访问，引导用户从 GitHub 下载文件或复制代码。
+7. **HTML 文件交付路径：** 完成的 HTML 文件必须同步复制到用户本地路径 `/Users/solomon/Documents/claude space/HTML` 目录下。
 8. **不要尝试 `xdg-open` 或 `open` 命令。** 无 GUI 环境，这些命令不会生效。
 
 ## Git 规则
