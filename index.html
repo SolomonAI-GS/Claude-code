@@ -54,6 +54,27 @@ pre{background:#1E1E1E;color:#D4D4D4;padding:14px;border-radius:10px;overflow-x:
 .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
 .tag-done{background:#ECFDF5;color:#065F46}
 .tag-todo{background:#F3F4F6;color:#9CA3AF}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.animate-in{animation:fadeSlideUp .35s ease-out}
+.shake{animation:shake .4s ease}
+.bounce{animation:bounce .3s ease}
+.related-box{margin-top:16px;padding-top:16px;border-top:1px solid #E5E7EB}
+.related-box .section-label{margin-bottom:10px}
+.related-tags{display:flex;flex-wrap:wrap;gap:8px}
+.related-tag{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#EEF2FF;color:var(--primary);font-size:12px;cursor:pointer;border:1px solid #C7D2FE;transition:all .15s}
+.related-tag:hover{background:#C7D2FE}
+.extend-panel{margin-top:12px;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+.extend-toggle{width:100%;padding:12px 16px;background:#F9FAFB;border:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--primary);text-align:left;display:flex;justify-content:space-between;align-items:center}
+.extend-toggle:hover{background:#F3F4F6}
+.extend-content{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;font-size:13px;line-height:1.7;color:var(--text)}
+.extend-content.open{max-height:500px;padding:12px 16px}
+.quiz-dots{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.quiz-dot{width:10px;height:10px;border-radius:50%;background:#E5E7EB}
+.quiz-dot.active{background:var(--primary)}
+.quiz-dot.done{background:var(--green)}
+.quiz-dot.wrong{background:var(--red)}
 @media(max-width:400px){
   #app{padding:12px}
   .card{padding:16px}
@@ -68,40 +89,25 @@ pre{background:#1E1E1E;color:#D4D4D4;padding:14px;border-radius:10px;overflow-x:
 const GROUPS=[
 {name:'开发角色',cards:[
 {id:'frontend',name:'前端/客户端',en:'Frontend / Client-side',
-t:{b:'用户能看到和操作的界面部分，运行在浏览器中。',
-a:'就像餐厅的前厅——装修风格、菜单、服务员，顾客直接接触的一切。',
-u:'你打开淘宝看到的商品图片、搜索框、"加入购物车"按钮，全是前端的成果。',
-c:'<!-- HTML 结构 -->\n<button class="btn">加入购物车</button>\n\n/* CSS 样式 */\n.btn { background: #ff5000; color: white; }\n\n// JS 交互\nbtn.addEventListener("click", addToCart)',
-p:'常与 React / Vue / Next.js 框架搭配，通过 API 与后端通信。',
-x:'「前端」和「客户端」基本同义，但"客户端"范围更广（也包括手机App）。'},
-q:{q:'以下哪个是"前端"的工作？',o:['设计数据库表结构','编写用户看到的页面和交互效果','配置服务器防火墙','编写订单处理逻辑'],a:1,e:'前端负责用户能看到和操作的界面，包括页面布局、样式和交互效果。'}},
-
+t:{b:'用户能看到和操作的界面部分，运行在浏览器中。',a:'就像餐厅的前厅——装修风格、菜单、服务员，顾客直接接触的一切。',u:'你打开淘宝看到的商品图片、搜索框、"加入购物车"按钮，全是前端的成果。',c:'<!-- HTML 结构 -->\n<button class="btn">加入购物车</button>\n\n/* CSS 样式 */\n.btn { background: #ff5000; color: white; }\n\n// JS 交互\nbtn.addEventListener("click", addToCart)',p:'常与 React / Vue / Next.js 框架搭配，通过 API 与后端通信。',x:'「前端」和「客户端」基本同义，但"客户端"范围更广（也包括手机App）。'},
+related:[{id:'backend',hint:'前端通过 API 调用后端获取数据'},{id:'api',hint:'前端用 fetch/axios 发送 API 请求'},{id:'fullstack',hint:'全栈开发者需要同时掌握前端技术'}],
+extend:'前端三件套分工：HTML 负责内容结构（骨架），CSS 负责视觉样式（皮肤），JavaScript 负责交互逻辑（大脑）。现代前端通常使用框架开发：React（Meta出品，组件化，生态最大）、Vue（尤雨溪作品，易上手，中文社区强）、Angular（Google出品，企业级，学习曲线陡）。选型建议：初学者选 Vue，求职选 React，大公司选 Angular。',
+q:[{q:'以下哪个是"前端"的工作？',o:['设计数据库表结构','编写用户看到的页面和交互效果','配置服务器防火墙','编写订单处理逻辑'],a:1,e:'前端负责用户能看到和操作的界面，包括页面布局、样式和交互效果。'},{q:'小明想让网页上的按钮点击后变色，他应该用什么技术？',o:['SQL','JavaScript','Git','Node.js'],a:1,e:'JavaScript 是前端三件套之一，专门负责页面的交互逻辑，比如按钮点击效果。'},{q:'以下哪个不属于前端三件套？',o:['HTML','CSS','JavaScript','SQL'],a:3,e:'前端三件套是 HTML（结构）+ CSS（样式）+ JavaScript（交互）。SQL 是操作数据库的语言，属于后端。'}]},
 {id:'backend',name:'后端/服务端',en:'Backend / Server-side',
-t:{b:'在服务器上运行的、用户看不到的程序逻辑。',
-a:'就像餐厅的后厨——厨师做菜、仓库管食材，顾客看不到但离不开。',
-u:'你在淘宝下单时，后端会：验证库存→扣款→生成订单→通知仓库发货。',
-c:'// Node.js 后端接口示例\napp.post("/api/order", (req, res) => {\n  const order = createOrder(req.body);\n  db.save(order);\n  res.json({ success: true });\n});',
-p:'常用 Node.js / Java / Python 编写，连接数据库，提供 API 给前端调用。',
-x:'后端 ≠ 数据库。后端是程序逻辑，数据库是数据存储，后端"使用"数据库。'},
-q:{q:'后端开发者通常不需要关心的是？',o:['数据库设计','API 接口设计','按钮的颜色和圆角大小','用户身份验证逻辑'],a:2,e:'按钮样式是前端的工作。后端关注数据处理、业务逻辑和API设计。'}},
-
+t:{b:'在服务器上运行的、用户看不到的程序逻辑。',a:'就像餐厅的后厨——厨师做菜、仓库管食材，顾客看不到但离不开。',u:'你在淘宝下单时，后端会：验证库存→扣款→生成订单→通知仓库发货。',c:'// Node.js 后端接口示例\napp.post("/api/order", (req, res) => {\n  const order = createOrder(req.body);\n  db.save(order);\n  res.json({ success: true });\n});',p:'常用 Node.js / Java / Python 编写，连接数据库，提供 API 给前端调用。',x:'后端 ≠ 数据库。后端是程序逻辑，数据库是数据存储，后端"使用"数据库。'},
+related:[{id:'frontend',hint:'后端提供 API 供前端调用'},{id:'database',hint:'后端连接数据库进行数据读写'},{id:'api',hint:'后端负责设计和实现 API 接口'}],
+extend:'后端架构核心概念：MVC 模式（Model数据层 + View视图层 + Controller控制层）将代码按职责分离。RESTful API 设计规范：用 HTTP 方法表达操作——GET 获取、POST 创建、PUT 更新、DELETE 删除。路径用名词复数：GET /api/users（获取用户列表）、POST /api/users（创建用户）、GET /api/users/123（获取指定用户）。',
+q:[{q:'后端开发者通常不需要关心的是？',o:['数据库设计','API 接口设计','按钮的颜色和圆角大小','用户身份验证逻辑'],a:2,e:'按钮样式是前端的工作。后端关注数据处理、业务逻辑和API设计。'},{q:'用户在网站上点击"提交订单"后，以下哪个是后端的工作？',o:['显示一个加载动画','验证库存并扣减余额','把按钮变成灰色','弹出一个成功提示框'],a:1,e:'验证库存、扣款这些业务逻辑在服务器上运行，是后端的核心工作。前端只负责显示结果。'},{q:'以下哪个说法是错误的？',o:['后端代码运行在服务器上','后端可以直接操作数据库','后端就是数据库','后端通过API与前端通信'],a:2,e:'后端 ≠ 数据库。后端是运行业务逻辑的程序，数据库是存储数据的系统，后端"使用"数据库。'}]},
 {id:'fullstack',name:'全栈',en:'Full Stack',
-t:{b:'同时掌握前端和后端技术，能独立完成完整Web应用。',
-a:'就像一个既能做前厅服务又能进后厨炒菜的全能员工。',
-u:'用 Next.js 就是典型全栈开发——同一个项目里写页面和API。',
-c:'// Next.js 全栈项目结构\npages/index.js      → 前端页面\npages/api/users.js  → 后端API接口\n// 一个项目，前后端都搞定',
-p:'Next.js 是目前最流行的全栈框架，让前端开发者也能轻松写后端。',
-x:'全栈不是什么都精通，而是前后端都能做，能独立交付完整功能。'},
-q:{q:'全栈开发者的特点是什么？',o:['只写前端代码','只写后端代码','能同时处理前端和后端开发','只负责数据库管理'],a:2,e:'全栈 = 前端 + 后端都能做，可以独立完成完整的Web应用。'}},
-
+t:{b:'同时掌握前端和后端技术，能独立完成完整Web应用。',a:'就像一个既能做前厅服务又能进后厨炒菜的全能员工。',u:'用 Next.js 就是典型全栈开发——同一个项目里写页面和API。',c:'// Next.js 全栈项目结构\npages/index.js      → 前端页面\npages/api/users.js  → 后端API接口\n// 一个项目，前后端都搞定',p:'Next.js 是目前最流行的全栈框架，让前端开发者也能轻松写后端。',x:'全栈不是什么都精通，而是前后端都能做，能独立交付完整功能。'},
+related:[{id:'frontend',hint:'全栈包含前端技术'},{id:'backend',hint:'全栈包含后端技术'},{id:'nextjs',hint:'Next.js 是最流行的全栈框架'}],
+extend:'全栈框架对比：Next.js（基于React，Vercel团队，目前最流行）vs Nuxt.js（基于Vue，适合Vue开发者）。全栈开发工作流：1.设计数据库结构 → 2.写后端API → 3.写前端页面 → 4.前端调API获取数据 → 5.部署上线。独立开发者/小团队特别适合全栈，一个人就能搞定整个项目。',
+q:[{q:'全栈开发者的特点是什么？',o:['只写前端代码','只写后端代码','能同时处理前端和后端开发','只负责数据库管理'],a:2,e:'全栈 = 前端 + 后端都能做，可以独立完成完整的Web应用。'},{q:'小红一个人要做一个带用户登录的博客网站，她应该选择？',o:['只学前端就够了','只学后端就够了','用全栈框架(如Next.js)前后端一起搞定','只需要学数据库'],a:2,e:'博客需要页面（前端）+ 登录和数据存储（后端），全栈框架让一个人就能完成。'},{q:'以下哪个是全栈框架？',o:['React（只管UI）','Express（只做后端）','Next.js（前端+后端）','MySQL（只管数据库）'],a:2,e:'Next.js 是全栈框架，内置前端页面路由和后端 API Routes。React只管UI，Express只做后端。'}]},
 {id:'api',name:'API/API Key',en:'API / API Key',
-t:{b:'API 是程序间沟通的接口；API Key 是使用接口的"通行证"。',
-a:'API 像餐厅点餐窗口（你说要什么，厨房做好给你）；API Key 像会员卡（证明你有资格点餐）。',
-u:'调用天气API获取数据、调用 OpenAI API 生成文字，都需要 API Key。',
-c:'// 调用天气 API\nconst res = await fetch(\n  "https://api.weather.com/data?key=YOUR_API_KEY"\n);\nconst weather = await res.json();',
-p:'API Key 通常存放在 .env 文件中，通过环境变量读取，绝不提交到 Git。',
-x:'API ≠ URL。URL是地址，API是通信规则。API Key ≠ 密码，是程序级身份标识。'},
-q:{q:'API Key 的作用是什么？',o:['美化网页样式','标识和授权API调用者的身份','加速网页加载','创建数据库表'],a:1,e:'API Key 是密钥字符串，告诉服务器"我是谁，我有权限调用这个接口"。'}}
+t:{b:'API 是程序间沟通的接口；API Key 是使用接口的"通行证"。',a:'API 像餐厅点餐窗口（你说要什么，厨房做好给你）；API Key 像会员卡（证明你有资格点餐）。',u:'调用天气API获取数据、调用 OpenAI API 生成文字，都需要 API Key。',c:'// 调用天气 API\nconst res = await fetch(\n  "https://api.weather.com/data?key=YOUR_API_KEY"\n);\nconst weather = await res.json();',p:'API Key 通常存放在 .env 文件中，通过环境变量读取，绝不提交到 Git。',x:'API ≠ URL。URL是地址，API是通信规则。API Key ≠ 密码，是程序级身份标识。'},
+related:[{id:'frontend',hint:'前端通过 API 获取后端数据'},{id:'backend',hint:'后端负责实现 API 接口'},{id:'dotenv',hint:'API Key 存放在 .env 文件中'}],
+extend:'HTTP 请求方法：GET（获取数据，如查看商品）、POST（提交数据，如下单）、PUT（更新数据，如改地址）、DELETE（删除数据，如取消订单）。数据格式：现代API几乎都用 JSON 格式传输数据，例如 {"name":"小明","age":20}。API 调试工具：Postman（图形界面测试API）、curl（命令行测试）。',
+q:[{q:'API Key 的作用是什么？',o:['美化网页样式','标识和授权API调用者的身份','加速网页加载','创建数据库表'],a:1,e:'API Key 是密钥字符串，告诉服务器"我是谁，我有权限调用这个接口"。'},{q:'前端想从后端获取用户列表数据，应该发什么类型的HTTP请求？',o:['GET','POST','DELETE','PUT'],a:0,e:'GET 用于获取数据，是最常用的请求方法。POST 用于提交/创建，PUT 用于更新，DELETE 用于删除。'},{q:'API Key 应该存放在哪里？',o:['直接写在前端HTML里','放在 .env 文件中通过环境变量读取','写在代码注释里','提交到 GitHub 公开仓库'],a:1,e:'API Key 是敏感信息，必须放在 .env 文件中，通过环境变量读取，绝不能暴露在前端代码或Git仓库中。'}]}
 ]},
 
 {name:'开发工具',cards:[
@@ -291,7 +297,7 @@ function render(screen,data){state.screen=screen;switch(screen){
 case 'start':renderStart();break;
 case 'groups':renderGroups();break;
 case 'card':renderCard(data.gi,data.ci);break;
-case 'quiz':renderQuiz(data.gi,data.ci);break;
+case 'quiz':renderQuiz(data.gi,data.ci,data.qi);break;
 case 'groupDone':renderGroupDone(data.gi,data.correct,data.total);break;
 }}
 
@@ -349,7 +355,9 @@ h+=sec('🔧 真实使用场景',t.u);
 h+=secCode('💻 代码示例',t.c);
 h+=sec('🔗 常见搭配',t.p);
 h+=sec('⚠️ 易混淆',t.x);
-h+=`</div><button class="btn btn-primary" style="margin-top:16px" onclick="render('quiz',{gi:${gi},ci:${ci}})">我学会了，开始答题 →</button>`;
+if(c.extend){h+=`<div class="extend-panel"><button class="extend-toggle" onclick="toggleExtend(this)">📖 扩展知识 <span>▼</span></button><div class="extend-content">${esc(c.extend)}</div></div>`;}
+if(c.related){h+=`<div class="related-box"><div class="section-label">🔗 相关概念</div><div class="related-tags">`;c.related.forEach(r=>{h+=`<span class="related-tag" title="${esc(r.hint)}">${findName(r.id)} → ${esc(r.hint)}</span>`;});h+=`</div></div>`;}
+h+=`</div><button class="btn btn-primary" style="margin-top:16px" onclick="render('quiz',{gi:${gi},ci:${ci},qi:0})">我学会了，开始答题 →</button>`;
 $.innerHTML=h;
 window.scrollTo(0,0);
 }
@@ -361,39 +369,47 @@ function secCode(label,code){
 return `<div class="section"><div class="section-label">${label}</div><pre><code>${esc(code)}</code></pre></div>`;
 }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toggleExtend(btn){const c=btn.nextElementSibling;c.classList.toggle('open');btn.querySelector('span').textContent=c.classList.contains('open')?'▲':'▼';}
+function findName(id){for(const g of GROUPS)for(const c of g.cards)if(c.id===id)return c.name;return id;}
+function getQuiz(c,qi){return Array.isArray(c.q)?c.q[qi]:c.q;}
+function getQuizLen(c){return Array.isArray(c.q)?c.q.length:1;}
 
-function renderQuiz(gi,ci){
-const g=GROUPS[gi],c=g.cards[ci],q=c.q;
+function renderQuiz(gi,ci,qi){
+qi=qi||0;
+const g=GROUPS[gi],c=g.cards[ci],qLen=getQuizLen(c),q=getQuiz(c,qi);
 let h=`<div class="progress-bar"><div class="fill" style="width:${Math.round((ci+1)/g.cards.length*100)}%"></div></div>`;
 h+=`<div class="progress-text">${g.name} · ${ci+1}/${g.cards.length}</div>`;
-h+=`<div class="quiz-box"><h3>🤔 ${esc(q.q)}</h3><div id="opts">`;
-q.o.forEach((o,i)=>{
-h+=`<button class="option-btn" onclick="checkAnswer(${gi},${ci},${i})">${esc(o)}</button>`;
-});
+if(qLen>1){h+=`<div class="quiz-dots">`;for(let i=0;i<qLen;i++){h+=`<div class="quiz-dot ${i<qi?'done':i===qi?'active':''}"></div>`;}h+=`</div>`;}
+h+=`<div class="quiz-box animate-in"><h3>🤔 ${esc(q.q)}</h3><div id="opts">`;
+q.o.forEach((o,i)=>{h+=`<button class="option-btn" onclick="checkAnswer(${gi},${ci},${qi},${i})">${esc(o)}</button>`;});
 h+=`</div><div id="fb"></div></div>`;
 $.innerHTML=h;
 window.scrollTo(0,0);
 }
 
-function checkAnswer(gi,ci,picked){
-const g=GROUPS[gi],c=g.cards[ci],q=c.q;
+function checkAnswer(gi,ci,qi,picked){
+const g=GROUPS[gi],c=g.cards[ci],qLen=getQuizLen(c),q=getQuiz(c,qi);
 const correct=picked===q.a;
-if(correct)markCompleted(c.id);
+const box=document.querySelector('.quiz-box');
+if(correct){box.classList.add('bounce');}else{box.classList.add('shake');}
+const dots=document.querySelectorAll('.quiz-dot');
+if(dots[qi])dots[qi].classList.add(correct?'done':'wrong');
 const btns=document.querySelectorAll('.option-btn');
-btns.forEach((b,i)=>{
-b.disabled=true;
-b.onclick=null;
-if(i===q.a)b.classList.add('correct');
-if(i===picked&&!correct)b.classList.add('wrong');
-});
-const isLast=ci>=g.cards.length-1;
-const nextLabel=isLast?'查看结果':'下一个概念 →';
+btns.forEach((b,i)=>{b.disabled=true;b.onclick=null;if(i===q.a)b.classList.add('correct');if(i===picked&&!correct)b.classList.add('wrong');});
+const isLastQ=qi>=qLen-1;
+const isLastC=ci>=g.cards.length-1;
+if(isLastQ&&correct)markCompleted(c.id);
+let nextAction='';
+if(!isLastQ){nextAction=`render('quiz',{gi:${gi},ci:${ci},qi:${qi+1}})`;}
+else if(!isLastC){nextAction=`render('card',{gi:${gi},ci:${ci+1}})`;}
+else{nextAction=`finishGroup(${gi})`;}
+const nextLabel=!isLastQ?'下一题 →':(isLastC?'查看结果':'下一个概念 →');
 document.getElementById('fb').innerHTML=`
 <div class="feedback ${correct?'correct':'wrong'}">
 <strong>${correct?'✅ 正确！':'❌ 答错了'}</strong><br>${esc(q.e)}
 </div>
-<button class="btn btn-primary" style="margin-top:16px" onclick="${isLast?`finishGroup(${gi})`:`render('card',{gi:${gi},ci:${ci+1}})`}">${nextLabel}</button>
-${!correct&&!isLast?`<button class="btn btn-secondary" style="margin-top:8px" onclick="render('card',{gi:${gi},ci:${ci}})">再看一遍教程</button>`:''}`;
+<button class="btn btn-primary" style="margin-top:16px" onclick="${nextAction}">${nextLabel}</button>
+${!correct?`<button class="btn btn-secondary" style="margin-top:8px" onclick="render('card',{gi:${gi},ci:${ci}})">再看一遍教程</button>`:''}`;
 }
 
 function finishGroup(gi){
