@@ -138,7 +138,6 @@ related:[{id:'frontend',hint:'前端通过 API 获取后端数据'},{id:'backend
 extend:'HTTP 请求方法：GET（获取数据，如查看商品）、POST（提交数据，如下单）、PUT（更新数据，如改地址）、DELETE（删除数据，如取消订单）。数据格式：现代API几乎都用 JSON 格式传输数据，例如 {"name":"小明","age":20}。API 调试工具：Postman（图形界面测试API）、curl（命令行测试）。',
 q:[{q:'API Key 的作用是什么？',o:['美化网页样式','标识和授权API调用者的身份','加速网页加载','创建数据库表'],a:1,e:'API Key 是密钥字符串，告诉服务器"我是谁，我有权限调用这个接口"。'},{q:'前端想从后端获取用户列表数据，应该发什么类型的HTTP请求？',o:['GET','POST','DELETE','PUT'],a:0,e:'GET 用于获取数据，是最常用的请求方法。POST 用于提交/创建，PUT 用于更新，DELETE 用于删除。'},{q:'API Key 应该存放在哪里？',o:['直接写在前端HTML里','放在 .env 文件中通过环境变量读取','写在代码注释里','提交到 GitHub 公开仓库'],a:1,e:'API Key 是敏感信息，必须放在 .env 文件中，通过环境变量读取，绝不能暴露在前端代码或Git仓库中。'}]}
 ]},
-
 {name:'开发工具',cards:[
 {id:'scm',name:'源代码管理',en:'Source Code Management',
 t:{b:'追踪和管理代码变化历史的系统，最常用的工具是 Git。',
@@ -245,7 +244,8 @@ extend:'语义化版本(SemVer)：^18.2.0 中 ^ 表示允许安装 18.x.x 最新
 q:[{q:'以下哪个文件记录了项目的依赖清单？',o:['index.html','package.json','.gitignore','README.md'],a:1,e:'package.json 是项目"身份证"，记录项目名称、依赖列表、启动脚本等。'},
 {q:'ESLint（代码规范检查工具）只在开发时用，应该安装到哪里？',o:['dependencies','devDependencies','peerDependencies','不需要安装'],a:1,e:'开发工具（ESLint、Prettier、测试框架等）安装到 devDependencies，生产部署时不会被安装，减小服务器开销。'},
 {q:'package.json 中 "react": "^18.2.0" 和 "react": "18.2.0" 的区别是？',o:['完全相同','^18.2.0 允许自动升级到18.x最新版，18.2.0 锁定精确版本','^符号是注释','带^的版本更稳定'],a:1,e:'^ 是语义化版本范围符号，^18.2.0 允许安装 18.x.x 中的最新版（不含大版本升级）；不带符号则锁定精确版本，保证绝对一致。'}]}
-]}];
+]},
+{name:'数据与安全',cards:[
 {id:'database',name:'数据库/关系数据库',en:'Database / Relational Database',
 t:{b:'专门存储和管理大量结构化数据的软件，用"表"来组织数据。',a:'就像一个超级Excel——有表格、行列，但能存百万级数据，支持多人同时读写。',u:'用户信息、商品数据、订单记录都存在数据库里，网站关了数据也不会丢。',c:'-- 创建用户表\nCREATE TABLE users (\n  id INT PRIMARY KEY,\n  name VARCHAR(100),\n  email VARCHAR(100),\n  created_at TIMESTAMP\n);',p:'后端程序→连接数据库→执行SQL→返回数据→发给前端展示。',x:'"关系型"指表与表之间可建立关联（外键），不是"人际关系"。常见：MySQL、PostgreSQL。'},
 related:[{id:'sql',hint:'用SQL语言操作数据库'},{id:'backend',hint:'后端连接数据库读写数据'}],
@@ -269,8 +269,8 @@ t:{b:'让网站"记住你是谁"的两种机制。',a:'Cookie 像商场给你的
 related:[{id:'hash',hint:'Session ID通常经过Hash处理'},{id:'api',hint:'API请求通过Cookie传递身份'},{id:'backend',hint:'后端验证Cookie/Session状态'}],
 extend:'JWT(JSON Web Token)是无状态替代方案——把用户信息签名后直接存Cookie，服务器不需要存Session；httpOnly标志防止XSS窃取Cookie；SameSite属性防CSRF攻击；OAuth2是第三方登录（微信/Google登录）的标准协议。',
 q:[{q:'Cookie 和 Session 的关键区别是？',o:['Cookie比Session更安全','Cookie存在浏览器端，Session存在服务器端','Session只能存数字','它们完全相同'],a:1,e:'Cookie 是浏览器端小数据块，Session 是服务器端会话信息，通过 Cookie 中的 Session ID 关联。'},{q:'用户勾选"记住我30天"，网站最可能用了什么技术？',o:['把密码存在localStorage','设置一个30天后过期的持久Cookie','用Session（关闭浏览器自动消失）','把用户名写在URL里'],a:1,e:'持久Cookie设置maxAge/Expires，浏览器关闭后仍保留。Session默认随浏览器关闭消失。'},{q:'JWT 相比传统 Session+Cookie 方案的主要优势是？',o:['JWT加密更强，Session不加密','JWT无状态，服务器无需存储会话数据，利于水平扩展','JWT存储容量更大','JWT不需要Cookie就能工作'],a:1,e:'传统Session需服务器存储（多台服务器要共享存储）；JWT把信息签名后放客户端，服务器无状态，天然支持分布式。'}]}
-]};
-const groups56=[
+]},
+{name:'Next.js 框架',cards:[
 {id:'nextjs',name:'Next.js',en:'Next.js',
 t:{b:'基于React的全栈Web框架，帮你快速构建现代网站。',a:'React是"发动机"，Next.js是"整辆车"——路由、渲染、API都帮你装好了。',u:'用Next.js一个项目搞定：页面+后端API+数据库连接，不用分开建项目。',c:'# 一条命令创建 Next.js 项目\nnpx create-next-app@latest my-shop\n\n# 项目自动包含：\n# - 页面路由系统\n# - 服务端渲染\n# - API 接口支持',p:'Next.js + Vercel（一键部署）+ Tailwind CSS（样式）是最流行的技术栈。',x:'Next.js ≠ React。React是UI库（只管界面），Next.js是基于React的全栈框架。'},
 related:[{id:'frontend',hint:'构建前端页面'},{id:'fullstack',hint:'支持全栈开发'},{id:'nodejs',hint:'运行在Node.js上'}],
@@ -310,7 +310,8 @@ extend:'Streaming SSR结合React Suspense实现边生成边传输，改善TTFB�
 q:[{q:'CSR（客户端渲染）的页面内容在哪里生成？',o:['数据库服务器','CDN节点','用户的浏览器','Next.js服务器'],a:2,e:'CSR（Client-Side Rendering）中，服务器只发送空HTML壳和JS，浏览器下载执行JS后才渲染内容——所以内容在用户浏览器中生成，首屏较慢且不利于SEO。'},
 {q:'你在做一个新闻博客，文章每小时更新一次，需要SEO友好且加载快，应该选哪种渲染策略？',o:['CSR——在浏览器动态加载内容','SSR——每次请求都重新渲染','ISR——静态生成+每小时revalidate更新','SSG——纯静态不需要更新'],a:2,e:'ISR（增量静态再生）完美契合：页面预先静态生成（快+SEO好），设置revalidate:3600每小时重新生成，兼顾性能和内容新鲜度。'},
 {q:'SSG和ISR的核心区别是什么？',o:['SSG只能用于博客，ISR可以用于任何网站','SSG在构建时生成后永不更新，ISR可以设置定时重新生成','ISR比SSG更慢','两者完全相同'],a:1,e:'SSG（Static Site Generation）在build时生成静态页面，部署后内容固定；ISR增加了revalidate参数，允许页面在后台按设定时间间隔重新生成，内容可以自动更新。'}]},
-
+]},
+{name:'运行时与网络',cards:[
 {id:'nodejs',name:'Node.js',en:'NodeJS',
 t:{b:'让JavaScript能在服务器上运行的运行时环境。',a:'JS原本只能在浏览器里跑（鱼在鱼缸里）；Node.js让它能在服务器上跑（把鱼放进大海）。',u:'用Node.js写后端API服务、构建工具（Webpack/Vite）、命令行工具。',c:'// Node.js 创建 HTTP 服务器\nconst http = require("http");\nhttp.createServer((req, res) => {\n  res.writeHead(200);\n  res.end("Hello World!");\n}).listen(3000);\n// 访问 http://localhost:3000',p:'Node.js + Express（后端框架）+ npm（包管理）是经典后端技术栈。',x:'Node.js不是编程语言！是运行环境。语言是JavaScript，Node.js让JS能运行在浏览器之外。'},
 related:[{id:'npm',hint:'npm是Node.js的包管理器'},{id:'backend',hint:'Node.js是后端运行环境'},{id:'fullstack',hint:'支持JS全栈开发'}],
@@ -318,6 +319,7 @@ extend:'事件循环（Event Loop）是Node.js处理并发的核心机制，单�
 q:[{q:'Node.js的核心作用是什么？',o:['一种新的编程语言','让JavaScript能在服务器（浏览器之外）运行的运行时环境','一个前端UI框架','一个数据库管理系统'],a:1,e:'Node.js是基于Chrome V8引擎的JavaScript运行时，打破了JS只能在浏览器运行的限制，让开发者用同一种语言（JavaScript）写前端和后端。'},
 {q:'你需要写一个实时聊天应用的后端，处理大量并发WebSocket连接，应该选哪个运行时？',o:['PHP——最成熟稳定','Node.js——事件驱动非阻塞I/O非常适合高并发实时应用','Java——企业级最可靠','Python——代码最简洁'],a:1,e:'Node.js的事件循环和非阻塞I/O模型天生适合高并发I/O密集型应用（如聊天、实时推送）。单线程事件驱动避免了多线程的上下文切换开销。'},
 {q:'Node.js、Deno和Bun的主要区别是什么？',o:['三者完全相同只是名字不同','Node.js最成熟生态最大；Deno内置TypeScript和安全沙箱；Bun极速但生态较新','Deno是Node.js的旧版本','Bun只能运行在Windows上'],a:1,e:'Node.js（2009年，最成熟，npm生态最大）；Deno（2018年，Ryan Dahl重写，内置TS/安全权限/标准库）；Bun（2022年，Zig编写，速度极快，兼容Node.js API）。'}]}
+]}
 ];
 // ============ STATE ============
 const STORAGE_KEY='progCards';
