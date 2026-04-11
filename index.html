@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>编程知识卡片</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#4F46E5;--primary-light:#818CF8;--green:#10B981;--red:#EF4444;--bg:#F3F4F6;--card:#FFFFFF;--text:#1F2937;--text2:#6B7280;--shadow:0 2px 8px rgba(0,0,0,0.08)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+#app{max-width:640px;margin:0 auto;padding:16px;min-height:100vh}
+.header{text-align:center;padding:24px 0}
+.header h1{font-size:24px;margin-bottom:8px;color:var(--primary)}
+.header p{color:var(--text2);font-size:14px}
+.progress-bar{background:#E5E7EB;border-radius:999px;height:8px;margin:16px 0;overflow:hidden}
+.progress-bar .fill{background:linear-gradient(90deg,var(--primary),var(--primary-light));height:100%;border-radius:999px;transition:width .4s ease}
+.progress-text{font-size:12px;color:var(--text2);text-align:right;margin-bottom:16px}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;transition:all .2s;min-height:48px;text-align:center}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#4338CA}
+.btn-secondary{background:#E5E7EB;color:var(--text)}
+.btn-secondary:hover{background:#D1D5DB}
+.btn:active{transform:scale(0.97)}
+.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;margin-bottom:4px}
+.card .en{font-size:13px;color:var(--text2);margin-bottom:16px}
+.group-card{cursor:pointer;transition:all .2s;border:2px solid transparent;display:flex;align-items:center;justify-content:space-between}
+.group-card:hover{border-color:var(--primary-light);transform:translateY(-2px)}
+.group-card .status{font-size:13px;color:var(--text2)}
+.group-card .status.done{color:var(--green)}
+.section{margin-bottom:16px}
+.section-label{font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.section-content{font-size:14px;line-height:1.7;color:var(--text)}
+pre{background:#1E1E1E;color:#D4D4D4;padding:14px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.5;margin-top:6px;font-family:"SF Mono",Monaco,"Cascadia Code",Consolas,monospace;-webkit-overflow-scrolling:touch}
+.quiz-box{background:var(--card);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.quiz-box h3{font-size:16px;margin-bottom:16px;line-height:1.5}
+.option-btn{display:block;width:100%;padding:14px 16px;margin-bottom:10px;border:2px solid #E5E7EB;border-radius:12px;background:#fff;font-size:14px;text-align:left;cursor:pointer;transition:all .15s;min-height:48px;line-height:1.4}
+.option-btn:hover{border-color:var(--primary-light);background:#F5F3FF}
+.option-btn:active{transform:scale(0.98)}
+.option-btn.selected{border-color:var(--primary);background:#EEF2FF}
+.option-btn.correct{border-color:var(--green);background:#ECFDF5;color:#065F46}
+.option-btn.wrong{border-color:var(--red);background:#FEF2F2;color:#991B1B}
+.option-btn:disabled{cursor:default;opacity:1}
+.feedback{margin-top:16px;padding:14px;border-radius:12px;font-size:14px;line-height:1.6}
+.feedback.correct{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+.feedback.wrong{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+.btn-row{margin-top:16px;display:flex;gap:10px}
+.btn-row .btn{flex:1}
+.back-btn{background:none;border:none;color:var(--primary);font-size:14px;cursor:pointer;padding:8px 0;margin-bottom:12px;display:flex;align-items:center;gap:4px}
+.score-card{text-align:center;padding:32px 20px}
+.score-card .big{font-size:48px;font-weight:700;color:var(--primary);margin:16px 0}
+.score-card .label{color:var(--text2);font-size:14px}
+.celebration{font-size:48px;margin-bottom:16px}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
+.tag-done{background:#ECFDF5;color:#065F46}
+.tag-todo{background:#F3F4F6;color:#9CA3AF}
+@media(max-width:400px){
+  #app{padding:12px}
+  .card{padding:16px}
+  .header h1{font-size:20px}
+  pre{font-size:12px;padding:10px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const GROUPS=[
+{name:'开发角色',cards:[
+{id:'frontend',name:'前端/客户端',en:'Frontend / Client-side',
+t:{b:'用户能看到和操作的界面部分，运行在浏览器中。',
+a:'就像餐厅的前厅——装修风格、菜单、服务员，顾客直接接触的一切。',
+u:'你打开淘宝看到的商品图片、搜索框、"加入购物车"按钮，全是前端的成果。',
+c:'<!-- HTML 结构 -->\n<button class="btn">加入购物车</button>\n\n/* CSS 样式 */\n.btn { background: #ff5000; color: white; }\n\n// JS 交互\nbtn.addEventListener("click", addToCart)',
+p:'常与 React / Vue / Next.js 框架搭配，通过 API 与后端通信。',
+x:'「前端」和「客户端」基本同义，但"客户端"范围更广（也包括手机App）。'},
+q:{q:'以下哪个是"前端"的工作？',o:['设计数据库表结构','编写用户看到的页面和交互效果','配置服务器防火墙','编写订单处理逻辑'],a:1,e:'前端负责用户能看到和操作的界面，包括页面布局、样式和交互效果。'}},
+
+{id:'backend',name:'后端/服务端',en:'Backend / Server-side',
+t:{b:'在服务器上运行的、用户看不到的程序逻辑。',
+a:'就像餐厅的后厨——厨师做菜、仓库管食材，顾客看不到但离不开。',
+u:'你在淘宝下单时，后端会：验证库存→扣款→生成订单→通知仓库发货。',
+c:'// Node.js 后端接口示例\napp.post("/api/order", (req, res) => {\n  const order = createOrder(req.body);\n  db.save(order);\n  res.json({ success: true });\n});',
+p:'常用 Node.js / Java / Python 编写，连接数据库，提供 API 给前端调用。',
+x:'后端 ≠ 数据库。后端是程序逻辑，数据库是数据存储，后端"使用"数据库。'},
+q:{q:'后端开发者通常不需要关心的是？',o:['数据库设计','API 接口设计','按钮的颜色和圆角大小','用户身份验证逻辑'],a:2,e:'按钮样式是前端的工作。后端关注数据处理、业务逻辑和API设计。'}},
+
+{id:'fullstack',name:'全栈',en:'Full Stack',
+t:{b:'同时掌握前端和后端技术，能独立完成完整Web应用。',
+a:'就像一个既能做前厅服务又能进后厨炒菜的全能员工。',
+u:'用 Next.js 就是典型全栈开发——同一个项目里写页面和API。',
+c:'// Next.js 全栈项目结构\npages/index.js      → 前端页面\npages/api/users.js  → 后端API接口\n// 一个项目，前后端都搞定',
+p:'Next.js 是目前最流行的全栈框架，让前端开发者也能轻松写后端。',
+x:'全栈不是什么都精通，而是前后端都能做，能独立交付完整功能。'},
+q:{q:'全栈开发者的特点是什么？',o:['只写前端代码','只写后端代码','能同时处理前端和后端开发','只负责数据库管理'],a:2,e:'全栈 = 前端 + 后端都能做，可以独立完成完整的Web应用。'}},
+
+{id:'api',name:'API/API Key',en:'API / API Key',
+t:{b:'API 是程序间沟通的接口；API Key 是使用接口的"通行证"。',
+a:'API 像餐厅点餐窗口（你说要什么，厨房做好给你）；API Key 像会员卡（证明你有资格点餐）。',
+u:'调用天气API获取数据、调用 OpenAI API 生成文字，都需要 API Key。',
+c:'// 调用天气 API\nconst res = await fetch(\n  "https://api.weather.com/data?key=YOUR_API_KEY"\n);\nconst weather = await res.json();',
+p:'API Key 通常存放在 .env 文件中，通过环境变量读取，绝不提交到 Git。',
+x:'API ≠ URL。URL是地址，API是通信规则。API Key ≠ 密码，是程序级身份标识。'},
+q:{q:'API Key 的作用是什么？',o:['美化网页样式','标识和授权API调用者的身份','加速网页加载','创建数据库表'],a:1,e:'API Key 是密钥字符串，告诉服务器"我是谁，我有权限调用这个接口"。'}}
+]},
+
+{name:'开发工具',cards:[
+{id:'scm',name:'源代码管理',en:'Source Code Management',
+t:{b:'追踪和管理代码变化历史的系统，最常用的工具是 Git。',
+a:'就像写论文的"修订历史"——谁改了什么、什么时候改的、能回退到任何版本。',
+u:'团队开发时，每个人在自己的分支上写代码，完成后合并到主分支。',
+c:'# Git 基本操作\ngit add .                  # 暂存修改\ngit commit -m "添加购物车"  # 提交到本地仓库\ngit push origin main       # 推送到远程仓库',
+p:'Git + GitHub 是最常用的组合。Git 是本地工具，GitHub 是在线托管平台。',
+x:'Git ≠ GitHub。Git 是版本控制工具，GitHub 是代码托管平台，就像视频 ≠ B站。'},
+q:{q:'Git 和 GitHub 的关系是？',o:['完全相同的东西','Git是工具，GitHub是托管平台','GitHub是Git的升级版','Git只能在GitHub上使用'],a:1,e:'Git 是本地版本控制工具，GitHub 是在线代码托管平台，配合使用但不是一回事。'}},
+
+{id:'diff',name:'Diff',en:'Diff',
+t:{b:'显示两个版本之间具体有什么不同——删了什么、加了什么。',
+a:'就像用红笔标出论文修改了哪些地方——删除标红，新增标绿。',
+u:'代码审查(Code Review)时，看 Diff 来了解同事改了什么代码。',
+c:'# 查看当前修改\ngit diff\n\n# 输出示例：\n- const price = 100;    // 红色：删掉的旧代码\n+ const price = 99.9;   // 绿色：新增的代码',
+p:'在 GitHub PR 页面查看 Diff；在 VS Code 中查看文件修改对比。',
+x:'Diff 不是修改代码的操作，是"查看"修改内容的操作——只展示差异，不做改动。'},
+q:{q:'Diff 中绿色 "+" 开头的行表示什么？',o:['被删除的代码','新增加的代码','没有变化的代码','有Bug的代码'],a:1,e:'Diff 中红色"-"表示删除，绿色"+"表示新增，这是通用颜色约定。'}},
+
+{id:'vcs',name:'版本控制',en:'Version Control',
+t:{b:'记录文件的每次修改，可以随时回到历史版本。',
+a:'就像游戏的存档功能——随时存档、随时读档，回到过去任何一个节点。',
+u:'发现新代码有 Bug？一条命令回退到之前正常的版本。',
+c:'# 查看历史版本\ngit log --oneline\n# a1b2c3d 添加购物车功能\n# e4f5g6h 修复登录Bug\n\n# 回到某个历史版本\ngit checkout e4f5g6h',
+p:'版本控制 + 分支策略（main/develop/feature）是团队协作的基础。',
+x:'版本控制是概念，Git 是实现工具——就像"交通工具"和"汽车"的关系。'},
+q:{q:'版本控制最核心的能力是什么？',o:['让代码运行更快','记录修改历史并可回退到任意版本','自动修复代码Bug','压缩代码文件大小'],a:1,e:'版本控制的核心价值是追踪每次修改，随时可以回到任何历史版本。'}},
+
+{id:'ide',name:'IDE',en:'Integrated Development Environment',
+t:{b:'写代码用的"全能编辑器"，集成编辑、调试、运行等功能。',
+a:'就像 Word 之于写文章——用记事本也能写代码，但 IDE 有语法高亮、自动补全等功能。',
+u:'VS Code 是目前最流行的代码编辑器，免费、插件丰富、社区庞大。',
+c:'// VS Code 智能提示示例\n// 输入 document.get 时\n// IDE 自动弹出补全建议：\n//   getElementById()\n//   getElementsByClassName()\n//   getElementsByTagName()',
+p:'VS Code + 插件（ESLint检查 + Prettier格式化 + GitLens看历史）是标配。',
+x:'严格说 VS Code 是"编辑器"而非传统IDE，但通过插件已具备IDE全部能力。'},
+q:{q:'以下哪个是 IDE 提供的功能？',o:['存储用户数据','语法高亮和代码自动补全','部署网站到服务器','设计数据库结构'],a:1,e:'IDE 核心功能包括代码编辑、语法高亮、自动补全、调试等。'}}
+]},
+
+{name:'环境与配置',cards:[
+{id:'variables',name:'变量/环境变量',en:'Variables / Environment Variables',
+t:{b:'变量是存数据的容器；环境变量是操作系统层面的配置信息。',
+a:'变量像贴了标签的盒子；环境变量像公司公告板上的信息（所有程序都能读取）。',
+u:'开发时连测试数据库，上线时连正式数据库——只需改环境变量，代码不用动。',
+c:'// 普通变量\nconst price = 99;\n\n// 读取环境变量\nconst apiKey = process.env.API_KEY;\nconst dbUrl = process.env.DATABASE_URL;',
+p:'环境变量 + .env 文件是管理配置的标准做法，几乎所有项目都在用。',
+x:'普通变量写在代码里人人可见；环境变量写在配置文件中，更安全，可按环境切换。'},
+q:{q:'环境变量和普通变量最大的区别是？',o:['环境变量运算更快','环境变量定义在代码外部，可按环境切换值','环境变量只能存数字','环境变量只有后端能用'],a:1,e:'环境变量定义在代码外部（如.env文件），不同环境可有不同值，不会暴露在代码中。'}},
+
+{id:'dotenv',name:'.env / .env.local',en:'.env / .env.local',
+t:{b:'存放环境变量的配置文件，绝对不能上传到代码仓库。',
+a:'就像你的私人密码本——自己用，绝不能借给别人看。',
+u:'把 API 密钥、数据库密码放在 .env 里，在 .gitignore 中排除它。',
+c:'# .env 文件内容（键=值 格式）\nAPI_KEY=sk-abc123xyz\nDATABASE_URL=postgres://localhost:5432/mydb\n\n# .env.local（本地覆盖，优先级更高）\nAPI_KEY=sk-my-local-key',
+p:'.env（共用）→ .env.local（本地覆盖）→ .env.production（生产环境专用）。',
+x:'.env 绝不能提交到 Git！否则密钥泄露。必须在 .gitignore 中添加 .env*。'},
+q:{q:'.env 文件应该怎么处理？',o:['提交到Git方便团队共享','添加到.gitignore，不提交到代码仓库','发布到npm让所有人用','放在public文件夹让用户看到'],a:1,e:'.env 含敏感信息（密钥、密码），必须加入 .gitignore 防止泄露。'}},
+
+{id:'npm',name:'npm/pnpm',en:'npm / pnpm',
+t:{b:'JavaScript 的包管理工具，一条命令安装别人写好的代码库。',
+a:'就像手机的"应用商店"——搜索、一键安装别人开发好的功能模块。',
+u:'想用 React？npm install react。想发HTTP请求？npm install axios。',
+c:'# 安装单个包\nnpm install axios\n\n# 根据 package.json 安装所有依赖\nnpm install\n\n# pnpm 更快更省空间\npnpm add axios',
+p:'package.json（依赖清单）→ npm install（安装）→ node_modules（存放下载的包）。',
+x:'npm 是包管理器（工具），npmjs.com 是包仓库（网站）。pnpm 和 npm 功能相同，pnpm 更快。'},
+q:{q:'运行 npm install 会发生什么？',o:['删除所有代码文件','根据package.json下载所有依赖包到node_modules','启动网站服务器','创建一个新项目'],a:1,e:'npm install 读取 package.json 的依赖列表，把第三方包下载到 node_modules。'}},
+
+{id:'deps',name:'项目依赖',en:'Dependencies',
+t:{b:'你的项目需要用到的第三方代码库，记录在 package.json 中。',
+a:'就像做菜需要的食材清单——你的项目依赖这些"食材"才能运行。',
+u:'一个 Next.js 项目可能依赖 react、next、axios 等几十个包。',
+c:'// package.json 中的依赖\n"dependencies": {\n  "react": "^18.2.0",    // 运行时需要\n  "next": "^14.0.0"\n},\n"devDependencies": {\n  "eslint": "^8.0.0"     // 只在开发时需要\n}',
+p:'package.json（清单）+ package-lock.json（版本锁定）+ node_modules（实际代码）。',
+x:'绝不要把 node_modules 提交到 Git！它可通过 npm install 重新生成。'},
+q:{q:'以下哪个文件记录了项目的依赖清单？',o:['index.html','package.json','.gitignore','README.md'],a:1,e:'package.json 是项目"身份证"，记录项目名称、依赖列表、启动脚本等。'}}
+]},
+{name:'数据与安全',cards:[
+{id:'database',name:'数据库/关系数据库',en:'Database / Relational Database',
+t:{b:'专门存储和管理大量结构化数据的软件，用"表"来组织数据。',
+a:'就像一个超级Excel——有表格、行列，但能存百万级数据，支持多人同时读写。',
+u:'用户信息、商品数据、订单记录都存在数据库里，网站关了数据也不会丢。',
+c:'-- 创建用户表\nCREATE TABLE users (\n  id INT PRIMARY KEY,\n  name VARCHAR(100),\n  email VARCHAR(100),\n  created_at TIMESTAMP\n);',
+p:'后端程序→连接数据库→执行SQL→返回数据→发给前端展示。',
+x:'"关系型"指表与表之间可建立关联（外键），不是"人际关系"。常见：MySQL、PostgreSQL。'},
+q:{q:'关系数据库中的"关系"指什么？',o:['程序员之间的人际关系','表与表之间通过外键建立的数据关联','数据库和服务器的网络连接','前端与后端的API关系'],a:1,e:'关系数据库的"关系"指表间关联，如"订单表"通过用户ID关联"用户表"。'}},
+
+{id:'sql',name:'SQL',en:'Structured Query Language',
+t:{b:'操作数据库的专用语言——增删改查数据都用它。',
+a:'就像对数据库说的"命令语"——用SQL告诉数据库要查什么、存什么、改什么。',
+u:'查询所有VIP用户、插入新订单、修改商品价格、删除过期数据。',
+c:'-- 查询\nSELECT name, email FROM users WHERE age > 18;\n-- 插入\nINSERT INTO users (name, email) VALUES ("小明", "xm@qq.com");\n-- 更新\nUPDATE products SET price = 99 WHERE id = 1;\n-- 删除\nDELETE FROM orders WHERE status = "cancelled";',
+p:'CRUD 四大操作：Create(INSERT) / Read(SELECT) / Update(UPDATE) / Delete(DELETE)。',
+x:'SQL 是语言，MySQL/PostgreSQL 是数据库产品——就像"英语"和"英国/美国"的关系。'},
+q:{q:'SQL 中查询数据用哪个关键字？',o:['INSERT','UPDATE','SELECT','DELETE'],a:2,e:'SELECT 用于查询，是最常用的操作。CRUD：增(INSERT)查(SELECT)改(UPDATE)删(DELETE)。'}},
+
+{id:'hash',name:'Hash',en:'Hash',
+t:{b:'把任意数据转换成固定长度的"指纹"，不可逆转。',
+a:'就像把一本书压缩成唯一指纹编号——不同的书编号不同，但无法从编号还原书的内容。',
+u:'存储用户密码时不存明文，存Hash值。即使数据库泄露也无法还原原始密码。',
+c:'// 注册时：密码 Hash 后存储\nconst hashed = await bcrypt.hash("myPassword123", 10);\n// 结果: "$2b$10$X7z..." 无法反推原密码\n\n// 登录时：比较 Hash 值\nconst match = await bcrypt.compare("myPassword123", hashed);',
+p:'bcrypt/argon2 用于密码；SHA-256 用于数据校验；Git 用 Hash 标识每个 commit。',
+x:'Hash ≠ 加密！加密可以解密还原，Hash 不行。Hash 是单向的"指纹"，不可逆。'},
+q:{q:'为什么存用户密码要用 Hash？',o:['Hash后占用空间更小','Hash不可逆，数据库泄露也无法还原密码','Hash后更容易记忆','浏览器只能发送Hash格式'],a:1,e:'Hash 核心特性是不可逆。黑客拿到数据库，也无法从 Hash 值反推原始密码。'}},
+
+{id:'cookie',name:'Cookie/Session',en:'Cookie / Session',
+t:{b:'让网站"记住你是谁"的两种机制。',
+a:'Cookie 像商场给你的会员卡（存在你手上）；Session 像后台的会员档案（存在服务器上）。',
+u:'登录后不需要每个页面重新输密码——靠 Cookie/Session 维持登录状态。',
+c:'// 服务端设置 Cookie\nres.cookie("sessionId", "abc123", {\n  httpOnly: true,  // JS无法读取，更安全\n  maxAge: 86400000 // 1天后过期\n});\n// 浏览器后续请求自动带上这个 Cookie',
+p:'传统：Session+Cookie 配合；现代：JWT Token（也常存在Cookie里）。',
+x:'Cookie 存在浏览器端（最大4KB），Session 存在服务器端。常配合使用但不是一回事。'},
+q:{q:'Cookie 和 Session 的关键区别是？',o:['Cookie比Session更安全','Cookie存在浏览器端，Session存在服务器端','Session只能存数字','它们完全相同'],a:1,e:'Cookie 是浏览器端小数据块，Session 是服务器端会话信息，通过 Cookie 中的 Session ID 关联。'}}
+]},
+
+{name:'Next.js 框架',cards:[
+{id:'nextjs',name:'Next.js',en:'Next.js',
+t:{b:'基于 React 的全栈 Web 框架，帮你快速构建现代网站。',
+a:'React 是"发动机"，Next.js 是"整辆车"——路由、渲染、API 都帮你装好了。',
+u:'用 Next.js 一个项目搞定：页面+后端API+数据库连接，不用分开建项目。',
+c:'# 一条命令创建 Next.js 项目\nnpx create-next-app@latest my-shop\n\n# 项目自动包含：\n# - 页面路由系统\n# - 服务端渲染\n# - API 接口支持',
+p:'Next.js + Vercel（一键部署）+ Tailwind CSS（样式）是最流行的技术栈。',
+x:'Next.js ≠ React。React 是UI库（只管界面），Next.js 是基于React的全栈框架。'},
+q:{q:'Next.js 和 React 的关系是？',o:['它们完全无关','Next.js是基于React的全栈框架','React是Next.js的插件','Next.js已完全替代React'],a:1,e:'Next.js 建立在 React 之上，增加了路由、SSR、API Routes 等全栈能力。'}},
+
+{id:'route',name:'Route/API Route',en:'Route / API Route',
+t:{b:'Route 是 URL 与页面的映射；API Route 是 URL 与后端接口的映射。',
+a:'像大楼的楼层指引——/about 去"关于我们"，/products 去"商品展示"。',
+u:'在 Next.js 中创建文件就自动生成路由，不需要手动配置。',
+c:'// 文件路径 → URL 路由（自动映射）\npages/index.js        → /\npages/about.js        → /about\npages/products/[id].js → /products/1, /products/2\npages/api/users.js    → /api/users（后端API）',
+p:'页面路由（pages/xxx.js）+ API路由（pages/api/xxx.js）+ 动态路由（[id].js）。',
+x:'Route 不是文件或组件，而是"URL路径→内容"的映射关系。文件系统路由是 Next.js 特色。'},
+q:{q:'在 Next.js 中创建 pages/api/users.js 会得到什么？',o:['一个用户页面','一个 /api/users 的后端接口','一个数据库表','一个React组件'],a:1,e:'pages/api/ 下的文件成为后端API接口，访问 /api/users 会执行其后端逻辑。'}},
+
+{id:'layout',name:'Layout',en:'Layout',
+t:{b:'多个页面共享的布局模板——导航栏、侧边栏、页脚等公共部分。',
+a:'就像书的装帧——封面样式、页眉页脚每一页都一样，只有正文内容在变。',
+u:'网站的顶部导航和底部版权信息在每个页面都一样——这就是 Layout。',
+c:'// layout.js\nexport default function Layout({ children }) {\n  return (\n    <>\n      <nav>顶部导航栏</nav>\n      <main>{children}</main>\n      <footer>© 2024 My Site</footer>\n    </>\n  );\n}',
+p:'根Layout（全站共用）+ 嵌套Layout（某些页面组专用，如后台管理有侧边栏）。',
+x:'Layout 是持久化的——切换页面时 Layout 不重新渲染，只有 {children} 内容在变。'},
+q:{q:'Layout 的核心作用是？',o:['存储数据库连接','提供多个页面共享的统一布局结构','处理用户登录验证','管理项目依赖包'],a:1,e:'Layout 把导航栏、页脚等公共部分抽出来，所有页面共用，避免重复。'}},
+
+{id:'component',name:'组件/Component',en:'Component',
+t:{b:'可复用的 UI 积木块——按钮、卡片、表单都可以是组件。',
+a:'就像乐高积木——每块积木独立完整，可以自由组合拼出各种造型。',
+u:'写一个 ProductCard 组件，复用100次——改一处代码，100个卡片全更新。',
+c:'// 商品卡片组件\nfunction ProductCard({ name, price }) {\n  return (\n    <div className="card">\n      <h3>{name}</h3>\n      <p>¥{price}</p>\n      <button>加入购物车</button>\n    </div>\n  );\n}\n// 复用：\n<ProductCard name="iPhone" price={9999} />\n<ProductCard name="iPad" price={5999} />',
+p:'组件通过 props 接收数据（父传子），是 React/Vue 最核心的概念。',
+x:'组件 ≠ 页面。一个页面由多个组件组成。组件强调"复用"和"封装"。'},
+q:{q:'关于React组件，以下说法正确的是？',o:['一个页面只能有一个组件','组件不能复用','组件是可复用的UI单元，通过props接收数据','组件只能显示文字'],a:2,e:'组件的核心价值是复用和封装。通过 props 传入不同数据，同一组件展示不同内容。'}},
+
+{id:'ssr',name:'SSR/CSR/ISR',en:'SSR / CSR / ISR',
+t:{b:'三种网页渲染策略——页面内容在哪里、什么时候生成。',
+a:'CSR=自助餐（食材端上来你自己组装）；SSR=点菜（厨房做好端上来）；ISR=预制菜（提前做好，定期更新）。',
+u:'博客用ISR（快+SEO好），后台管理用CSR（交互多），商品详情用SSR（数据实时）。',
+c:'// CSR：浏览器端渲染\nuseEffect(() => { fetchData() }, []);\n\n// SSR：服务端每次请求都渲染\nexport async function getServerSideProps() {\n  const data = await fetch("...");\n  return { props: { data } };\n}\n\n// ISR：静态生成 + 定时更新\nexport async function getStaticProps() {\n  return { props:{data}, revalidate: 60 };\n}',
+p:'Next.js 支持同一项目混合使用 SSR/CSR/ISR/SSG，按页面需求选择。',
+x:'SSR不一定"更好"。SSR利于SEO但服务器压力大；CSR首次加载慢但交互流畅。按场景选。'},
+q:{q:'哪种渲染方式的页面内容由浏览器端JavaScript生成？',o:['SSR（服务端渲染）','CSR（客户端渲染）','ISR（增量静态再生成）','SSG（静态生成）'],a:1,e:'CSR = Client-Side Rendering，HTML先是空白，由浏览器中的JS动态生成内容。'}}
+]},
+
+{name:'运行时与网络',cards:[
+{id:'nodejs',name:'NodeJS',en:'Node.js',
+t:{b:'让 JavaScript 能在服务器上运行的运行时环境。',
+a:'JS 原本只能在浏览器里跑（鱼在鱼缸里）；Node.js 让它能在服务器上跑（把鱼放进大海）。',
+u:'用 Node.js 写后端API服务、构建工具（Webpack/Vite）、命令行工具。',
+c:'// Node.js 创建 HTTP 服务器\nconst http = require("http");\nhttp.createServer((req, res) => {\n  res.writeHead(200);\n  res.end("Hello World!");\n}).listen(3000);\n// 访问 http://localhost:3000',
+p:'Node.js + Express（后端框架）+ npm（包管理）是经典后端技术栈。',
+x:'Node.js 不是编程语言！是运行环境。语言是 JavaScript，Node.js 让 JS 能运行在浏览器之外。'},
+q:{q:'Node.js 的核心作用是什么？',o:['一种新的编程语言','让JavaScript能在服务器上运行','一个前端CSS框架','一个数据库管理系统'],a:1,e:'Node.js 是 JS 运行时环境，基于 Chrome V8 引擎，让 JS 能做后端开发。'}}
+]}
+];
+// ============ STATE ============
+const STORAGE_KEY='progCards';
+let state={completed:[],current:null,screen:'start'};
+function loadState(){try{const s=localStorage.getItem(STORAGE_KEY);if(s){const d=JSON.parse(s);if(d&&Array.isArray(d.completed))state.completed=d.completed;}}catch(e){}}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({completed:state.completed}));}catch(e){}}
+function isCompleted(id){return state.completed.includes(id)}
+function markCompleted(id){if(!isCompleted(id)){state.completed.push(id);saveState();}}
+function totalCards(){return GROUPS.reduce((s,g)=>s+g.cards.length,0)}
+function resetProgress(){if(confirm('确定要清除所有学习进度吗？')){state.completed=[];saveState();render('start');}}
+
+// ============ RENDER ============
+const $=document.getElementById('app');
+function render(screen,data){state.screen=screen;switch(screen){
+case 'start':renderStart();break;
+case 'groups':renderGroups();break;
+case 'card':renderCard(data.gi,data.ci);break;
+case 'quiz':renderQuiz(data.gi,data.ci);break;
+case 'groupDone':renderGroupDone(data.gi,data.correct,data.total);break;
+}}
+
+function progressBar(done,total){
+return `<div class="progress-bar"><div class="fill" style="width:${total?Math.round(done/total*100):0}%"></div></div>
+<div class="progress-text">${done}/${total} 概念已完成</div>`;
+}
+
+function renderStart(){
+const done=state.completed.length,total=totalCards();
+$.innerHTML=`<div class="header"><h1>编程知识卡片</h1><p>22 个核心编程概念，轻松掌握全栈开发基础</p></div>
+${progressBar(done,total)}
+<div class="card" style="text-align:center;padding:32px">
+<div style="font-size:48px;margin-bottom:16px">${done===total&&done>0?'🎉':'📚'}</div>
+<div style="font-size:14px;color:var(--text2);margin-bottom:20px">${done===0?'开始你的编程学习之旅吧！':done===total?'恭喜！你已经学完了所有概念！':'继续学习，你已经掌握了 '+done+' 个概念'}</div>
+<button class="btn btn-primary" onclick="render('groups')">${done===0?'开始学习':done===total?'再复习一遍':'继续学习'}</button>
+${done>0?'<button class="btn btn-secondary" style="margin-top:10px" onclick="resetProgress()">重新开始</button>':''}
+</div>`;
+}
+
+function renderGroups(){
+const done=state.completed.length,total=totalCards();
+let h=`<button class="back-btn" onclick="render('start')">← 返回首页</button>`;
+h+=progressBar(done,total);
+h+='<h2 style="margin-bottom:16px;font-size:18px">选择学习分组</h2>';
+GROUPS.forEach((g,gi)=>{
+const gDone=g.cards.filter(c=>isCompleted(c.id)).length;
+const gTotal=g.cards.length;
+const allDone=gDone===gTotal;
+h+=`<div class="card group-card" onclick="startGroup(${gi})">
+<div><h3 style="font-size:16px;margin-bottom:4px">${g.name}</h3><span style="font-size:13px;color:var(--text2)">${gTotal} 个概念</span></div>
+<div><span class="tag ${allDone?'tag-done':'tag-todo'}">${allDone?'已完成 ✓':gDone+'/'+gTotal}</span></div>
+</div>`;
+});
+$.innerHTML=h;
+}
+
+function startGroup(gi){
+const g=GROUPS[gi];
+// Find first uncompleted card, or start from beginning
+let ci=g.cards.findIndex(c=>!isCompleted(c.id));
+if(ci===-1)ci=0;
+render('card',{gi,ci});
+}
+
+function renderCard(gi,ci){
+const g=GROUPS[gi],c=g.cards[ci],t=c.t;
+let h=`<button class="back-btn" onclick="render('groups')">← 返回分组</button>`;
+h+=`<div class="progress-bar"><div class="fill" style="width:${Math.round((ci+1)/g.cards.length*100)}%"></div></div>`;
+h+=`<div class="progress-text">${g.name} · ${ci+1}/${g.cards.length}</div>`;
+h+=`<div class="card"><h2>${c.name}</h2><div class="en">${c.en}</div>`;
+h+=sec('💡 一句话理解',t.b);
+h+=sec('🎯 生活类比',t.a);
+h+=sec('🔧 真实使用场景',t.u);
+h+=secCode('💻 代码示例',t.c);
+h+=sec('🔗 常见搭配',t.p);
+h+=sec('⚠️ 易混淆',t.x);
+h+=`</div><button class="btn btn-primary" style="margin-top:16px" onclick="render('quiz',{gi:${gi},ci:${ci}})">我学会了，开始答题 →</button>`;
+$.innerHTML=h;
+window.scrollTo(0,0);
+}
+
+function sec(label,text){
+return `<div class="section"><div class="section-label">${label}</div><div class="section-content">${esc(text)}</div></div>`;
+}
+function secCode(label,code){
+return `<div class="section"><div class="section-label">${label}</div><pre><code>${esc(code)}</code></pre></div>`;
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderQuiz(gi,ci){
+const g=GROUPS[gi],c=g.cards[ci],q=c.q;
+let h=`<div class="progress-bar"><div class="fill" style="width:${Math.round((ci+1)/g.cards.length*100)}%"></div></div>`;
+h+=`<div class="progress-text">${g.name} · ${ci+1}/${g.cards.length}</div>`;
+h+=`<div class="quiz-box"><h3>🤔 ${esc(q.q)}</h3><div id="opts">`;
+q.o.forEach((o,i)=>{
+h+=`<button class="option-btn" onclick="checkAnswer(${gi},${ci},${i})">${esc(o)}</button>`;
+});
+h+=`</div><div id="fb"></div></div>`;
+$.innerHTML=h;
+window.scrollTo(0,0);
+}
+
+function checkAnswer(gi,ci,picked){
+const g=GROUPS[gi],c=g.cards[ci],q=c.q;
+const correct=picked===q.a;
+if(correct)markCompleted(c.id);
+const btns=document.querySelectorAll('.option-btn');
+btns.forEach((b,i)=>{
+b.disabled=true;
+b.onclick=null;
+if(i===q.a)b.classList.add('correct');
+if(i===picked&&!correct)b.classList.add('wrong');
+});
+const isLast=ci>=g.cards.length-1;
+const nextLabel=isLast?'查看结果':'下一个概念 →';
+document.getElementById('fb').innerHTML=`
+<div class="feedback ${correct?'correct':'wrong'}">
+<strong>${correct?'✅ 正确！':'❌ 答错了'}</strong><br>${esc(q.e)}
+</div>
+<button class="btn btn-primary" style="margin-top:16px" onclick="${isLast?`finishGroup(${gi})`:`render('card',{gi:${gi},ci:${ci+1}})`}">${nextLabel}</button>
+${!correct&&!isLast?`<button class="btn btn-secondary" style="margin-top:8px" onclick="render('card',{gi:${gi},ci:${ci}})">再看一遍教程</button>`:''}`;
+}
+
+function finishGroup(gi){
+const g=GROUPS[gi];
+const correct=g.cards.filter(c=>isCompleted(c.id)).length;
+render('groupDone',{gi,correct,total:g.cards.length});
+}
+
+function renderGroupDone(gi,correct,total){
+const g=GROUPS[gi];
+const allDone=state.completed.length===totalCards();
+let h=`<div class="card score-card">
+<div class="celebration">${correct===total?'🎉':'💪'}</div>
+<h2>${g.name}</h2>
+<div class="big">${correct}/${total}</div>
+<div class="label">${correct===total?'全部掌握！太棒了！':'继续加油，再复习一下没掌握的概念'}</div>
+</div>`;
+if(allDone){
+h+=`<div class="card" style="text-align:center;padding:24px">
+<div style="font-size:36px;margin-bottom:12px">🏆</div>
+<h3 style="margin-bottom:8px">恭喜通关！</h3>
+<p style="color:var(--text2);font-size:14px">你已经掌握了全部 22 个编程核心概念！</p>
+</div>`;
+}
+h+=`<div class="btn-row">
+<button class="btn btn-secondary" onclick="startGroup(${gi})">重新学习</button>
+<button class="btn btn-primary" onclick="render('groups')">返回分组</button>
+</div>`;
+$.innerHTML=h;
+window.scrollTo(0,0);
+}
+
+// ============ INIT ============
+loadState();
+renderStart();
+</script>
+</body>
+</html>
