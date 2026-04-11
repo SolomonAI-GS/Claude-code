@@ -14,8 +14,12 @@
 
 ## 环境限制规则
 
-7. **HTML 文件交付方式：** 云端容器无法直接写入用户 Mac 本地路径。交付方式为：推送到 GitHub 仓库，引导用户从 GitHub 下载文件。不要用 `cp` 到 `/Users/...` 路径——那只会在容器内创建假目录。
-8. **不要尝试 `xdg-open` 或 `open` 命令。** 无 GUI 环境，这些命令不会生效。
+7. **云端容器隔离：** 容器无法直接写入用户 Mac 本地路径。`cp` 到 `/Users/...` 只会在容器内创建假目录。不要尝试 `xdg-open`/`open` 命令。
+8. **文件交付流程（每次都必须做）：** 完成文件后先 `git push` 到 GitHub，然后给用户提供一条可直接粘贴到 Mac 终端的下载命令，格式如下：
+   ```
+   mkdir -p "<用户指定的本地路径>" && curl -L -o "<本地路径>/<文件名>" "https://github.com/<owner>/<repo>/raw/<branch>/<文件路径>"
+   ```
+   用户的默认交付路径：`/Users/solomon/Documents/claude space/HTML`
 
 ## 心跳与容错规则
 
